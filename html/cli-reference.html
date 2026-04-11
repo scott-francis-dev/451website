@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CLI Reference — Project 451</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav scrolled" id="nav">
+    <a href="index.html" class="nav__logo">Project <span>451</span></a>
+    <ul class="nav__links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="apps.html">The Apps</a></li>
+      <li><a href="protocol.html">Protocol</a></li>
+      <li><a href="documentation.html">Documentation</a></li>
+    </ul>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <div class="container">
+      <p class="page-header__eyebrow reveal">451 CLI</p>
+      <h1 class="page-header__title reveal">CLI Reference</h1>
+      <p class="page-header__sub reveal">
+        Reference for the <code>451</code> command-line tool (<code>cli451</code> in 451Core).
+        Built with Swift ArgumentParser. Keys stored in <code>~/.451/keys/</code>.
+        Every subcommand accepts <code>--server &lt;url&gt;</code> to override the configured server.
+      </p>
+    </div>
+  </header>
+
+  <!-- Main doc layout -->
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="doc-layout">
+
+        <!-- Sidebar -->
+        <aside class="doc-nav reveal">
+          <p class="doc-nav__title">Commands</p>
+          <ul class="doc-nav__list">
+            <li><a href="#quickstart" class="active">Quick Start</a></li>
+            <li><a href="#persona">persona</a></li>
+            <li><a href="#auth">auth</a></li>
+            <li><a href="#document">document</a></li>
+            <li><a href="#write">write</a></li>
+            <li><a href="#sign">sign</a></li>
+            <li><a href="#verify">verify</a></li>
+            <li><a href="#blockchain">blockchain</a></li>
+            <li><a href="#proposal">proposal</a></li>
+            <li><a href="#witness">witness</a></li>
+            <li><a href="#stream">stream</a></li>
+            <li><a href="#local-state">Local State</a></li>
+            <li><a href="#configuration">Configuration</a></li>
+          </ul>
+        </aside>
+
+        <!-- Content -->
+        <main class="doc-content">
+
+          <!-- Quick Start -->
+          <div class="doc-section reveal" id="quickstart">
+            <h2>Quick Start</h2>
+            <pre><code># Create a persona and set it as active
+451 persona create --name "Alice Smith"
+451 persona use did:451:&lt;hash&gt;
+
+# Submit a document
+451 write --file report.pdf
+
+# Sign a document someone sent you
+451 document pending
+451 document sign doc-&lt;uuid&gt;
+
+# Authenticate as a relying party
+451 auth request --relying-party did:451:&lt;hash&gt; --purpose "login"
+451 auth status --challenge &lt;id&gt; --wait</code></pre>
+
+            <h3>Global Flag</h3>
+            <p>All commands accept:</p>
+            <table>
+              <thead><tr><th>Flag</th><th>Description</th></tr></thead>
+              <tbody>
+                <tr><td><code>--server &lt;url&gt;</code></td><td>Override the configured S451 server base URL</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- persona -->
+          <div class="doc-section reveal" id="persona">
+            <h2><code>persona</code> — Manage Identities</h2>
+            <p>Personas are DID-backed identities. Keys are P-256 software keys stored locally; they are never sent to the server.</p>
+
+            <h3><code>persona create --name &lt;name&gt;</code></h3>
+            <p>Generates a P-256 key pair, derives a DID, saves the key to <code>~/.451/keys/</code>, and registers the persona with the server via the <code>canonicalize → finalize</code> two-step flow.</p>
+            <pre><code>451 persona create --name "Alice Smith"
+451 persona create --name "Alice Smith" --local-only   # skip server registration</code></pre>
+            <table>
+              <thead><tr><th>Flag</th><th>Description</th></tr></thead>
+              <tbody>
+                <tr><td><code>--name</code> (required)</td><td>Display name</td></tr>
+                <tr><td><code>--local-only</code></td><td>Save locally only, do not register with server</td></tr>
+              </tbody>
+            </table>
+
+            <h3><code>persona list</code></h3>
+            <p>Prints all local personas with the active one marked ⭐.</p>
+
+            <h3><code>persona use &lt;did&gt;</code></h3>
+            <p>Sets the named DID as the active persona (used as the default for document, sign, auth commands).</p>
+
+            <h3><code>persona remove &lt;did&gt;</code></h3>
+            <p>Removes a persona from the local store. Does not decommission it on the server.</p>
+
+            <h3><code>persona get &lt;did&gt;</code></h3>
+            <p>Fetches the full <code>PersonaProfile</code> from the server.</p>
+
+            <h3><code>persona search &lt;query&gt;</code></h3>
+            <p>Full-text persona search via Meilisearch.</p>
+            <pre><code>451 persona search "alice"
+451 persona search "university.edu" --limit 20</code></pre>
+            <table>
+              <thead><tr><th>Flag</th><th>Default</th></tr></thead>
+              <tbody>
+                <tr><td><code>--limit</code></td><td>10</td></tr>
+              </tbody>
+            </table>
+
+            <h3><code>persona resolve &lt;identifier&gt;</code></h3>
+            <p>Resolves a handle (e.g. <code>alice.451.info</code>) or DID to a full profile.</p>
+
+            <h3><code>persona verify &lt;did&gt;</code></h3>
+            <p>Returns the background-verification status for a persona.</p>
+
+            <h3><code>persona update &lt;did&gt;</code></h3>
+            <p>Updates display name or address. Requires the private key to be present in <code>~/.451/keys/</code>.</p>
+            <pre><code>451 persona update did:451:abc123 --name "Alice B. Smith"
+451 persona update did:451:abc123 --address "123 Main St"</code></pre>
+
+            <h3><code>persona delete &lt;did&gt;</code></h3>
+            <p>Decommissions a persona on the server. The DID remains on-chain but is marked inactive.</p>
+            <pre><code>451 persona delete did:451:abc123 --reason "Account closed"</code></pre>
+          </div>
+
+          <!-- auth -->
+          <div class="doc-section reveal" id="auth">
+            <h2><code>auth</code> — Sign in With 451</h2>
+
+            <h3><code>auth request</code></h3>
+            <p>Creates an authentication challenge as the relying party. Prints a challenge ID and a <code>signator://</code> deep link.</p>
+            <pre><code>451 auth request --relying-party did:451:abc123 --purpose "login"
+451 auth request --relying-party did:451:abc123 --purpose "access:doc:xyz" \
+                 --mode access_attestation \
+                 --callback https://yourapp.example/auth/callback \
+                 --qr</code></pre>
+            <table>
+              <thead><tr><th>Flag</th><th>Default</th><th>Description</th></tr></thead>
+              <tbody>
+                <tr><td><code>--relying-party</code> (required)</td><td>—</td><td>DID of the party requesting auth</td></tr>
+                <tr><td><code>--purpose</code></td><td><code>login</code></td><td>Human-readable purpose string</td></tr>
+                <tr><td><code>--mode</code></td><td><code>identity_proof</code></td><td><code>identity_proof</code> or <code>access_attestation</code></td></tr>
+                <tr><td><code>--callback</code></td><td>—</td><td>Webhook URL called when user responds</td></tr>
+                <tr><td><code>--qr</code></td><td>false</td><td>Print ASCII QR code (requires <code>qrencode</code> in PATH)</td></tr>
+              </tbody>
+            </table>
+
+            <h3><code>auth respond</code></h3>
+            <p>Responds to a challenge using a CLI persona's private key.</p>
+            <pre><code>451 auth respond --challenge &lt;challengeId&gt;
+451 auth respond --challenge &lt;challengeId&gt; --persona did:451:xyz789</code></pre>
+            <table>
+              <thead><tr><th>Flag</th><th>Default</th></tr></thead>
+              <tbody>
+                <tr><td><code>--challenge</code> (required)</td><td>Challenge ID from <code>auth request</code></td></tr>
+                <tr><td><code>--persona</code></td><td>Active persona</td></tr>
+              </tbody>
+            </table>
+            <p>Prints the issued JWT token on success.</p>
+
+            <h3><code>auth status</code></h3>
+            <p>Polls whether a challenge has been completed and prints the JWT token.</p>
+            <pre><code>451 auth status --challenge &lt;challengeId&gt;
+451 auth status --challenge &lt;challengeId&gt; --wait     # poll up to 5 minutes</code></pre>
+            <table>
+              <thead><tr><th>Flag</th><th>Default</th><th>Description</th></tr></thead>
+              <tbody>
+                <tr><td><code>--challenge</code> (required)</td><td>—</td><td>Challenge ID</td></tr>
+                <tr><td><code>--wait</code></td><td>false</td><td>Poll every 5 s until completed or expired</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- document -->
+          <div class="doc-section reveal" id="document">
+            <h2><code>document</code> — Document Lifecycle</h2>
+
+            <h3><code>document submit &lt;filePath&gt;</code></h3>
+            <p>Uploads a file to S3 and records a blockchain block. Uses the active persona as author unless overridden.</p>
+            <pre><code>451 document submit report.pdf
+451 document submit report.pdf --author did:451:abc --submitter did:451:xyz
+451 document submit data.json --content-type application/json --verbose</code></pre>
+            <table>
+              <thead><tr><th>Flag</th><th>Description</th></tr></thead>
+              <tbody>
+                <tr><td><code>--author</code></td><td>DID of the author (defaults to active persona)</td></tr>
+                <tr><td><code>--submitter</code></td><td>DID of the submitter if different from author</td></tr>
+                <tr><td><code>--content-type</code></td><td>MIME type override</td></tr>
+                <tr><td><code>--verbose</code></td><td>Print detailed progress</td></tr>
+              </tbody>
+            </table>
+            <p>Supported extensions (auto-detected): <code>pdf</code>, <code>txt</code>, <code>md</code>, <code>json</code>, <code>jpg</code>, <code>png</code>, <code>mp4</code>, <code>mov</code></p>
+
+            <h3><code>document sign &lt;documentId&gt;</code></h3>
+            <p>Signs a document using the challenge-response flow:</p>
+            <ol>
+              <li>Requests a challenge from the server</li>
+              <li>Fetches the document hash</li>
+              <li>Signs both challenge text and document hash with the private key</li>
+              <li>Submits both signatures</li>
+            </ol>
+            <pre><code>451 document sign doc-abc123
+451 document sign doc-abc123 --persona did:451:xyz</code></pre>
+            <p>Prints <code>signaturesCollected / signaturesRequired</code> on completion.</p>
+
+            <h3><code>document head &lt;documentId&gt;</code></h3>
+            <p>Shows the head pointer record for a document: status, latest event type, blockchain reference.</p>
+
+            <h3><code>document signatures &lt;documentId&gt;</code></h3>
+            <p>Lists all collected signatures with signer DID, role, status, and timestamp.</p>
+
+            <h3><code>document pending</code></h3>
+            <p>Lists documents waiting for your signature.</p>
+            <pre><code>451 document pending
+451 document pending --signer did:451:abc123</code></pre>
+          </div>
+
+          <!-- write -->
+          <div class="doc-section reveal" id="write">
+            <h2><code>write</code> — Quick Document Submission</h2>
+            <p>A shortcut for single-file document submission.</p>
+            <pre><code>451 write --file report.pdf
+451 write --file image.jpg --author did:451:abc123</code></pre>
+            <p>Equivalent to <code>451 document submit</code> but with a simpler interface.</p>
+          </div>
+
+          <!-- sign -->
+          <div class="doc-section reveal" id="sign">
+            <h2><code>sign</code> — Low-Level Signing</h2>
+            <p>Signs a document or arbitrary payload using the active persona's private key. Use <code>document sign</code> for the full challenge-response workflow.</p>
+            <pre><code>451 sign &lt;documentId&gt;
+451 sign &lt;documentId&gt; --persona did:451:abc123</code></pre>
+          </div>
+
+          <!-- verify -->
+          <div class="doc-section reveal" id="verify">
+            <h2><code>verify</code> — Signature Verification</h2>
+            <p>Verifies a document's blockchain block and signature chain.</p>
+            <pre><code>451 verify &lt;documentId&gt;
+451 verify &lt;documentId&gt; --server https://s451.example.com</code></pre>
+          </div>
+
+          <!-- blockchain -->
+          <div class="doc-section reveal" id="blockchain">
+            <h2><code>blockchain</code> — Audit the Chain</h2>
+
+            <h3><code>blockchain latest</code></h3>
+            <p>Shows the most recent blockchain block.</p>
+
+            <h3><code>blockchain get &lt;blockId&gt;</code></h3>
+            <p>Fetches a block by numeric index or hash.</p>
+            <pre><code>451 blockchain get 42</code></pre>
+
+            <h3><code>blockchain bydid &lt;did&gt;</code></h3>
+            <p>Fetches all blockchain blocks associated with a DID.</p>
+            <pre><code>451 blockchain bydid did:451:abc123</code></pre>
+
+            <h3><code>blockchain validate &lt;blockId&gt;</code></h3>
+            <p>Validates the hash integrity of a block.</p>
+            <pre><code>451 blockchain validate 42</code></pre>
+
+            <h3><code>blockchain search --query &lt;text&gt;</code></h3>
+            <p>Full-text search across the blockchain index.</p>
+            <pre><code>451 blockchain search --query "contract"</code></pre>
+          </div>
+
+          <!-- proposal -->
+          <div class="doc-section reveal" id="proposal">
+            <h2><code>proposal</code> — Signing Invitations</h2>
+            <p>Proposals represent an invitation to join a document workflow (e.g. as a co-signer or participant).</p>
+
+            <h3><code>proposal create</code></h3>
+            <p>Creates a proposal from one persona to another.</p>
+            <pre><code>451 proposal create --from did:451:abc --to did:451:xyz --role participant</code></pre>
+
+            <h3><code>proposal get &lt;proposalId&gt;</code></h3>
+            <p>Fetches proposal details.</p>
+
+            <h3><code>proposal accept &lt;proposalId&gt;</code></h3>
+            <p>Accepts a proposal, enrolling the persona as a participant.</p>
+            <pre><code>451 proposal accept &lt;proposalId&gt;
+451 proposal accept &lt;proposalId&gt; --persona did:451:abc123</code></pre>
+          </div>
+
+          <!-- witness -->
+          <div class="doc-section reveal" id="witness">
+            <h2><code>witness</code> — Witness Attestation</h2>
+            <p>Records a witness attestation against a document or event on the blockchain.</p>
+            <pre><code>451 witness &lt;documentId&gt;
+451 witness &lt;documentId&gt; --persona did:451:abc123</code></pre>
+          </div>
+
+          <!-- stream -->
+          <div class="doc-section reveal" id="stream">
+            <h2><code>stream</code> — Data Repository Ingest</h2>
+            <p>Manages data ingest streams for registered repositories. Used by instrument operators.</p>
+
+            <h3>Open / close pattern (continuous instruments)</h3>
+            <pre><code># Open a stream
+451 stream open --repository repo_&lt;uuid&gt; --api-key &lt;key&gt; --instrument-type weather_station
+
+# Close a stream and commit to blockchain
+451 stream close --repository repo_&lt;uuid&gt; --api-key &lt;key&gt; \
+                 --stream stream_&lt;uuid&gt; \
+                 --s3-bucket my-bucket \
+                 --s3-key readings/2026-04-06/data.json \
+                 --s3-etag "abc123" \
+                 --data-hash &lt;sha256&gt;</code></pre>
+
+            <h3>Single-shot record</h3>
+            <pre><code>451 stream record --repository repo_&lt;uuid&gt; --api-key &lt;key&gt; \
+                  --s3-bucket my-bucket \
+                  --s3-key readings/snapshot.json \
+                  --data-hash &lt;sha256&gt;</code></pre>
+          </div>
+
+          <!-- Local State -->
+          <div class="doc-section reveal" id="local-state">
+            <h2>Local State</h2>
+            <table>
+              <thead><tr><th>Path</th><th>Contents</th></tr></thead>
+              <tbody>
+                <tr><td><code>~/.451/keys/&lt;did&gt;.key</code></td><td>P-256 private key (raw bytes, base64)</td></tr>
+                <tr><td><code>~/.451/personas.json</code></td><td>List of local personas, active flag</td></tr>
+              </tbody>
+            </table>
+            <p>Keys are software-generated and can only be used from the CLI. Keys generated by the Signator iOS app are hardware-bound (Secure Enclave) and cannot be imported into the CLI.</p>
+          </div>
+
+          <!-- Configuration -->
+          <div class="doc-section reveal" id="configuration">
+            <h2>Configuration</h2>
+            <p>The CLI reads server configuration from environment or a config file.</p>
+            <pre><code># Override server for a single command
+451 persona get did:451:abc123 --server https://s451.example.com
+
+# Set permanently (example — check CLIHTTPClient.swift for actual config mechanism)
+export S451_SERVER=https://s451.example.com</code></pre>
+          </div>
+
+        </main>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__logo">Project <span>451</span></div>
+        <ul class="footer__links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="advocacy.html">Advocacy</a></li>
+          <li><a href="protocol.html">Protocol</a></li>
+          <li><a href="documentation.html">Documentation</a></li>
+        </ul>
+      </div>
+      <p class="footer__copy">
+        Built in the spirit of transparency. HTTP 451 — RFC 7725.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // Sidebar active link
+    const sections = document.querySelectorAll('.doc-section');
+    const navLinks = document.querySelectorAll('.doc-nav__list a');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          navLinks.forEach(l => l.classList.remove('active'));
+          const active = document.querySelector(`.doc-nav__list a[href="#${e.target.id}"]`);
+          if (active) active.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    sections.forEach(s => observer.observe(s));
+
+    // Reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.08 });
+    reveals.forEach(el => revealObserver.observe(el));
+  </script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App — Project 451</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav scrolled" id="nav">
+    <a href="index.html" class="nav__logo">Project <span>451</span></a>
+    <ul class="nav__links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="apps.html" class="active">Apps</a></li>
+      <li><a href="protocol.html">Protocol</a></li>
+      <li><a href="documentation.html">Documentation</a></li>
+    </ul>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <div class="container">
+      <p class="page-header__eyebrow reveal">App</p>
+      <h1 class="page-header__title reveal">
+	<img src="thesisicon.png" alt="Icon">
+        Thesis
+      </h1>
+      <b><p>(Shipping Q2, 2026)</p></b>
+      <p class="page-header__sub reveal">
+        Drop a book on the internet with the most beautiful, thoughtful, content creation software ever made.  Beatiful typography, charts, graphs, timelines, equations and all sorts of modifiable widgets.  A built in Large Knowledge Model that classifies and links on the fly.  An internet aware and Large Model aware application that makes existing Word Processing programs blush in embarassment?
+      </p>
+
+<div class="screenshots">
+  <img src="comingsoon.png" alt="Screenshot 1">
+  <img src="comingsoon.png" alt="Screenshot 2">
+  <img src="comingsoon.png" alt="Screenshot 3">
+</div>
+
+<style>
+
+.page-header__title img {
+   height: 1.2em;
+   width: auto;
+   vertical-align: middle;
+   margin-right: 0.4em;
+   }
+
+.screenshots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.screenshots img {
+  width: calc(33.333% - 8px);
+  height: auto;
+  max-width: 100%;
+  border-radius: 6px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .screenshots img {
+    width: calc(50% - 6px);
+  }
+}
+
+/* Phone */
+@media (max-width: 500px) {
+  .screenshots img {
+    width: 100%;
+  }
+}
+</style>
+ </div>
+  </header>
+
+  <!-- Overview -->
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="grid-2" style="gap:5rem; align-items:start;">
+        <div>
+          <p class="section__label reveal">Philosophy</p>
+          <h2 class="reveal">What does "drop a book on the internet" mean?</h2>
+          <br>
+          <a href="documentation.html" class="btn btn--gold reveal" style="margin-top:.5rem;">
+            Full documentation <span class="btn__arrow">→</span>
+          </a>
+        </div>
+        <div>
+          <p class="reveal" style="margin-bottom:1.25rem;">
+            
+          </p>
+          <p class="reveal" style="color:var(--ink-mid); margin-bottom:1.25rem;">
+             In the early days of the world wide web things were pretty simple.  You put a document on a server, you marked its permissions read-only and then you linked to it.  You allowed other entities to come index it; for search; for analysis.  The trust of the small internet community was implicit.
+         </p>
+          <p class="reveal" style="color:var(--ink-mid) margin-bottom:1.25rem;">
+            But as the internet evolved rafts of security protocols came with it, but trust did not necessarily come with them.  By 2020, everybody who knew how stuff had to work.  Don't download an executable unless you know who provides it and what it does.  Don't put executables inside of text; don't allow a link invoke a command or executable on your network.  But legacy providers only now are willing to concede that macros and plugins and scripting languages that are given the ability to invoke compute resources are much more of a problem than a benefit.
+          </p>
+          <p class="reveal" style="color:var(--ink-mid); margin-bottom:1.25rem;">
+            Thesis is built on the 451 Project.  An effort to describe an open, flexible way to publish information with distributed security and open audit trails. The goal is to take a complex security problem and make it easy again, just like it was at the beginning of the world wide web, to drop a book on the internet.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Response anatomy -->
+  <section class="section section--dark">
+    <div class="container">
+      <p class="section__label reveal">The Plan</p>
+      <h2 class="reveal" style="margin-bottom:.75rem;">Where are we going in the future?</h2>
+      <p class="reveal" style="color:rgba(247,244,239,.6); margin-bottom:3.5rem; max-width:58ch;">
+        The 451 Project is pretty aware that the way people create content with LLMs is moving very quickly and that new ways of working will emerge in the next few years.  We hope to be flexible and to morph with those changes so that Thesis stays relevant and interesting.
+      </p>
+
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__logo">Project <span>451</span></div>
+        <ul class="footer__links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="advocacy.html">Advocacy</a></li>
+          <li><a href="protocol.html">Protocol</a></li>
+          <li><a href="documentation.html">Documentation</a></li>
+        </ul>
+      </div>
+      <p class="footer__copy">
+        Built in the spirit of transparency.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    });
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

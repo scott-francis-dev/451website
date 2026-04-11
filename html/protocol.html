@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Protocol — Project 451</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav scrolled" id="nav">
+    <a href="index.html" class="nav__logo">Project <span>451</span></a>
+    <ul class="nav__links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="apps.html">The Apps</a></li>
+      <li><a href="protocol.html" class="active">Protocol</a></li>
+      <li><a href="documentation.html">Documentation</a></li>
+    </ul>
+  </nav>
+
+
+
+  <!-- Server Implementation -->
+  <section class="section section--dark">
+    <div class="container">
+      <p class="section__label reveal">Server Implementation</p>
+      <h2 class="reveal" style="margin-bottom:.75rem;">The S451 Server</h2>
+      <p class="reveal" style="color:rgba(247,244,239,.6); margin-bottom:2.5rem; max-width:62ch;">
+        S451 is a Swift/Vapor server that implements the 451 Protocol — a trust-focused, distributed blockchain
+        and document storage system. All documents and blockchain blocks are stored in S3 (multi-provider),
+        with etcd used only for coordination. Meilisearch provides full-text search.
+      </p>
+
+      <pre><code>Client (Signator / Thesis / CLI / Instrument)
+       │
+       ▼ HTTP REST
+S451 Server  (Vapor, routes.swift)
+       │
+       ├─── S3 (Backblaze / Wasabi / AWS)  ← all document &amp; block storage
+       ├─── etcd                           ← blockchain height counter + device tokens
+       └─── Meilisearch                   ← full-text search indices</code></pre>
+
+      <div class="grid-2" style="gap:2rem; margin-top:3.5rem;">
+        <div class="card reveal">
+          <div class="card__number" style="color:var(--gold-light);">Green blockchain</div>
+          <div class="card__title">Uses S3 timestamps and ETags for integrity. No proof-of-work.</div>
+          <p class="card__text">No local storage. All blockchain blocks live in S3. etcd holds only the counter.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card__number" style="color:var(--gold-light);">Multi-provider redundancy</div>
+          <div class="card__title">Documents replicated to 2–3 S3 providers simultaneously.</div>
+          <p class="card__text">A correctly signed conformant-instrument block is valid before it reaches any node.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card__number" style="color:var(--gold-light);">Distributed protocol</div>
+          <div class="card__title">AT Protocol alignment</div>
+          <p class="card__text">DIDs and persona structures follow BlueSky's AT Protocol conventions.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card__number" style="color:var(--gold-light);">10 block types</div>
+          <div class="card__title">From persona registration to GPS location claims</div>
+          <p class="card__text">
+            <code>persona</code>, <code>publishedDocument</code>, <code>privateContract</code>,
+            <code>metadata</code>, <code>gpsLocationRecord</code>, <code>timestampRecord</code>,
+            <code>accessAttestation</code>, <code>credentialAssertion</code>,
+            <code>dataRepositoryRegistration</code>, <code>dataIngest</code>
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="gap:2rem; margin-top:3rem;">
+        <div class="card reveal" style="border-top-color:var(--gold);">
+          <div class="card__number" style="color:var(--gold-light);">18 endpoint groups</div>
+          <div class="card__title">HTTP API Reference</div>
+          <p class="card__text">
+            Complete reference for every S451 server endpoint — blockchain, personas, documents,
+            authentication, data repositories, and more.
+          </p>
+          <a href="api-reference.html" class="btn btn--gold" style="margin-top:1.25rem; display:inline-flex;">
+            View Draft API Reference <span class="btn__arrow">→</span>
+          </a>
+        </div>
+        <div class="card reveal" style="border-top-color:var(--gold);">
+          <div class="card__number" style="color:var(--gold-light);">451 CLI</div>
+          <div class="card__title">CLI Reference</div>
+          <p class="card__text">
+            Reference for the <code>451</code> command-line tool — persona management, document
+            signing, blockchain auditing, and data stream ingest.
+          </p>
+          <a href="cli-reference.html" class="btn btn--gold" style="margin-top:1.25rem; display:inline-flex;">
+            View Draft CLI Reference <span class="btn__arrow">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__logo">Project <span>451</span></div>
+        <ul class="footer__links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="advocacy.html">Advocacy</a></li>
+          <li><a href="protocol.html">Protocol</a></li>
+          <li><a href="documentation.html">Documentation</a></li>
+        </ul>
+      </div>
+      <p class="footer__copy">
+        Built in the spirit of transparency. HTTP 451 — RFC 7725.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    });
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

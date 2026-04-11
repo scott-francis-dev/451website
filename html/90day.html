@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App — Project 451</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav scrolled" id="nav">
+    <a href="index.html" class="nav__logo">Project <span>451</span></a>
+    <ul class="nav__links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="advocacy.html">Advocacy</a></li>
+      <li><a href="apps.html" class="active">Apps</a></li>
+      <li><a href="protocol.html">Protocol</a></li>
+      <li><a href="documentation.html">Documentation</a></li>
+    </ul>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <div class="container">
+      <p class="page-header__eyebrow reveal">App</p>
+      <h1 class="page-header__title reveal">
+	<img src="90day.png" alt="Icon">
+        90 day
+      </h1>
+      <p class="page-header__sub reveal">
+        An application and a philosophy for planning your life in 90 day increments.
+      </p>   
+
+<div class="screenshots">
+  <img src="90daysplash.png" alt="Screenshot 1">
+  <img src="goals.png" alt="Screenshot 2">
+  <img src="planai.png" alt="Screenshot 3">
+</div>
+
+<style>
+
+.page-header__title img {
+   height: 1.2em;
+   width: auto;
+   vertical-align: middle;
+   margin-right: 0.4em;
+   }
+
+.screenshots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.screenshots img {
+  width: calc(33.333% - 8px);
+  height: auto;
+  max-width: 100%;
+  border-radius: 6px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .screenshots img {
+    width: calc(50% - 6px);
+  }
+}
+
+/* Phone */
+@media (max-width: 500px) {
+  .screenshots img {
+    width: 100%;
+  }
+}
+</style>
+ </div>
+  </header>
+
+  <!-- Overview -->
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="grid-2" style="gap:5rem; align-items:start;">
+        <div>
+          <p class="section__label reveal">Overview</p>
+          <h2 class="reveal">Why 90 days?</h2>
+          <br>
+          <a href="documentation.html" class="btn btn--gold reveal" style="margin-top:.5rem;">
+            Full documentation <span class="btn__arrow">→</span>
+          </a>
+        </div>
+        <div>
+          <p class="reveal" style="margin-bottom:1.25rem;">
+            90 day is an application, but it's also a philosophy.  
+            As with all planning apps, it's easy to get lazy and forget that you're trying to do something 
+            disciplined.  That is why understanding the 90 day philosophy can help you be better at planning your life.
+          </p>
+          <p class="reveal" style="color:var(--ink-mid); margin-bottom:1.25rem;">
+            Why 90 days?  Well, our life is already conditioned for this philosophy.  We break our years into 90 day increments called quarters, and the seasons track closely to this convention.    
+         </p>
+          <p class="reveal" style="color:var(--ink-mid);">
+            Plus, 90 days is a great amount of time to accomplish something substantial.  You can lose 20-30 pounds in 90 days, you can start a business, or create a great work of art.  But the 90 philosophy will also help you understand that in 90 days you can also greatly impact the lives of one, or more individuals.  Join on on the 90 day philosophical quest by downloading the app now."
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Response anatomy -->
+  <section class="section section--dark">
+    <div class="container">
+      <p class="section__label reveal">The Plan</p>
+      <h2 class="reveal" style="margin-bottom:.75rem;">Where are we going in the future?</h2>
+      <p class="reveal" style="color:rgba(247,244,239,.6); margin-bottom:3.5rem; max-width:58ch;">
+        Currently, this project is likely the planning/calendar feature of the greater 451 ecosystem. Currently, we utilize 3rd party ai systems to perform the planning and research components of 90 day.  We suspect that during WWDC2026 Apple may have some new tools that will allow us to implement this functionality in app, or in the Apple ecosystem, without calling out to third parties (we will leave this functionality in the app, however).
+      </p>
+
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__logo">Project <span>451</span></div>
+        <ul class="footer__links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="advocacy.html">Advocacy</a></li>
+          <li><a href="protocol.html">Protocol</a></li>
+          <li><a href="documentation.html">Documentation</a></li>
+        </ul>
+      </div>
+      <p class="footer__copy">
+        Built in the spirit of transparency.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    });
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

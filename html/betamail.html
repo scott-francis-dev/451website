@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App — Project 451</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav scrolled" id="nav">
+    <a href="index.html" class="nav__logo">Project <span>451</span></a>
+    <ul class="nav__links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="advocacy.html">Advocacy</a></li>
+      <li><a href="apps.html" class="active">Apps</a></li>
+      <li><a href="protocol.html">Protocol</a></li>
+      <li><a href="documentation.html">Documentation</a></li>
+    </ul>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <div class="container">
+      <p class="page-header__eyebrow reveal">App</p>
+      <h1 class="page-header__title reveal">
+	<img src="betamailicon.png" alt="Icon">
+        beta mail
+      </h1>
+      <p class="page-header__sub reveal">
+         If you can't be the alpha mail be the beta mail.  Beta mail is mail done a different way.  Beta mail utilizes the distributed mail protocol that's been around forever in new, unique, ways.  Beta mail defines new types for the mail protocol that allows notifications of publication to the 451 blockchain to be utilized in a different way than traditiona mail.</p>
+      
+      
+      <section class="section section--dark">
+        <div class="container">
+          <p class="section__label reveal">The new of it</p>
+          <h2 class="reveal" style="margin-bottom:3.5rem;">Beta mail</h2>
+          <div class="grid-3">
+            <div class="card reveal">
+              <div class="card__number">01</div>
+              <div class="card__title">Active Cards</div>
+              <p class="card__text">
+                 Each piece of mail that comes into the system is treated as a dynamic card that.  Long press on that card and suddenly your inbox becomes so much more manageable.  You will have option to view all in thread; view all from sender; view all from domain; move all current and future mail into a folder; delete all mail from sender, delete all mail from domain.  Suddenly, your overflowing inbox is tamed.</p>
+            </div>
+            <div class="card reveal">
+              <div class="card__number">02</div>
+              <div class="card__title">AI responses</div>
+              <p class="card__text">
+               Many times, you don't even need to look at your incoming mail to know what you want to do with it - that is what Active Cards are for.  Then you have the mail that deserves little of your attention, then AI responses becomes your friend.  When you open a piece of mail an automatic response is generated immediately.  You'll get a friendly generated response.  Hit regenerate and you'll get a more direct response, and often the AI will realize that a response it not really warranted for solicitations and informational emails</p>
+            </div>
+            <div class="card reveal">
+              <div class="card__number">03</div>
+              <div class="card__title">451 Distributed Notifications</div>
+              <p class="card__text">
+                  The IMAP specification has lots of room for innovation inside of it.  That is why people have been utilizing emails for scripting and workflow since its inception.  The 451 Project introduces new IMAP email types for notifications when publications to the 451 blockchain occur.  Instead of a notification system like a messaging platform, or notication system IMAP is already distributed.  Perfecting willing to be offline and willing to be integrated into workflows.
+                
+              </p>
+            </div>
+
+<div class="screenshots">
+</div>
+
+<style>
+
+.page-header__title img {
+   height: 1.2em;
+   width: auto;
+   vertical-align: middle;
+   margin-right: 0.4em;
+   }
+
+.screenshots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.screenshots img {
+  width: calc(33.333% - 8px);
+  height: auto;
+  max-width: 100%;
+  border-radius: 6px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .screenshots img {
+    width: calc(50% - 6px);
+  }
+}
+
+/* Phone */
+@media (max-width: 500px) {
+  .screenshots img {
+    width: 100%;
+  }
+}
+</style>
+ </div>
+  </header>
+
+  <!-- Overview -->
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__logo">Project <span>451</span></div>
+        <ul class="footer__links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="advocacy.html">Advocacy</a></li>
+          <li><a href="protocol.html">Protocol</a></li>
+          <li><a href="documentation.html">Documentation</a></li>
+        </ul>
+      </div>
+      <p class="footer__copy">
+        Built in the spirit of transparency.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    });
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

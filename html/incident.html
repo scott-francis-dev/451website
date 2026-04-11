@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App — Project 451</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav scrolled" id="nav">
+    <a href="index.html" class="nav__logo">Project <span>451</span></a>
+    <ul class="nav__links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="advocacy.html">Advocacy</a></li>
+      <li><a href="apps.html" class="active">Apps</a></li>
+      <li><a href="protocol.html">Protocol</a></li>
+      <li><a href="documentation.html">Documentation</a></li>
+    </ul>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <div class="container">
+      <p class="page-header__eyebrow reveal">App</p>
+      <h1 class="page-header__title reveal">
+	<img src="incidenticon.png" alt="Icon">
+        Incident
+      </h1>
+      <p class="page-header__sub reveal">
+         Incident is a incident education, reporting, and resourcing app for handling Sexual Abuse and Sexual Harassment under Title IX, violence, harassment, and bullying under the Civil Rights Act, student relation conflicts that don't fall under those two laws, and property destruction in University, Military, and Policing Institutions.
+         </p>
+         <br>
+         <p class="page-header__sub reveal">
+         Incident response in large, or small, instituations is a heavy burden for institutions.  Privacy, sensitivity towards victims, fairness to all parties, and proper administration of policies, require addressing issues at mulitple levels.  Staff education, including Resident Assistants, Student Education regarding their rights and obligations, prompt and sensitive responses when incidents occur, and anonymous reporting and communication methods for victims all need to be handled appropriately.
+            </p>
+            <br>
+            <p class="page-header__sub reveal">
+            Coming, tentatively, later in 2026 or in 2027.
+               </p>
+            <br>
+    
+<div class="screenshots">
+</div>
+
+<style>
+
+.page-header__title img {
+   height: 1.2em;
+   width: auto;
+   vertical-align: middle;
+   margin-right: 0.4em;
+   }
+
+.screenshots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.screenshots img {
+  width: calc(33.333% - 8px);
+  height: auto;
+  max-width: 100%;
+  border-radius: 6px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .screenshots img {
+    width: calc(50% - 6px);
+  }
+}
+
+/* Phone */
+@media (max-width: 500px) {
+  .screenshots img {
+    width: 100%;
+  }
+}
+</style>
+ </div>
+  </header>
+
+  <!-- Overview -->
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__logo">Project <span>451</span></div>
+        <ul class="footer__links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="advocacy.html">Advocacy</a></li>
+          <li><a href="protocol.html">Protocol</a></li>
+          <li><a href="documentation.html">Documentation</a></li>
+        </ul>
+      </div>
+      <p class="footer__copy">
+        Built in the spirit of transparency.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    });
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App — Project 451</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav scrolled" id="nav">
+    <a href="index.html" class="nav__logo">Project <span>451</span></a>
+    <ul class="nav__links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="advocacy.html">Advocacy</a></li>
+      <li><a href="apps.html" class="active">Apps</a></li>
+      <li><a href="protocol.html">Protocol</a></li>
+      <li><a href="documentation.html">Documentation</a></li>
+    </ul>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <div class="container">
+      <p class="page-header__eyebrow reveal">App</p>
+      <h1 class="page-header__title reveal">
+	<img src="jtgsicon.png" alt="Icon">
+        Just the Good Stuff
+      </h1>
+      <p class="page-header__sub reveal">
+        It's statistically true that younger people present as more spiritual than ever, and yet they are less likely to go to church and less likely to profess to being part of an organized religion.  Just the Good Stuff is an nontraditional Bible study that focuses on Jesus theology/philosophy and not magic mumbo jumbo.
+      </p>
+      
+      
+      <section class="section section--dark">
+        <div class="container">
+          <p class="section__label reveal">Our principles</p>
+          <h2 class="reveal" style="margin-bottom:3.5rem;">The JTGS philosophy</h2>
+          <div class="grid-3">
+            <div class="card reveal">
+              <div class="card__number">01</div>
+              <div class="card__title">Just the good stuff; the gospels, and the early acts of the apostles</div>
+              <p class="card__text">
+                No old testament, no apocalytic stuff from later books in the new testament.  The focus are the teachings.              </p>
+            </div>
+            <div class="card reveal">
+              <div class="card__number">02</div>
+              <div class="card__title">No misogyny</div>
+              <p class="card__text">
+               It is pretty obvious reading the gospels that Jesus and John the Baptist were very much feminists. Women are treated as equals and we will do the same.  We will often refer to God as she and we stay away from, or deeply analyze, passages where women are not treated as equals.
+               </p>
+            </div>
+            <div class="card reveal">
+              <div class="card__number">03</div>
+              <div class="card__title">No Magic Mumbo Jumbo</div>
+              <p class="card__text">
+                The gospel writers spend a fair amount of their pen time talking about magic and churches tend to focus on that.  Our focus will be on the theology/philosophy and the humanity of these early Christians.
+              </p>
+            </div>
+            <div class="card reveal">
+              <div class="card__number">04</div>
+              <div class="card__title">Historical Context</div>
+              <p class="card__text">
+                We'll focus on providing the historical context that will help you understand this fascinating junction in history. The Jewish Community, the Greeks, the Romans, and the Christians are the seeding ground for Western Society.  We'll dig into that/
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+<div class="screenshots">
+</div>
+
+<style>
+
+.page-header__title img {
+   height: 1.2em;
+   width: auto;
+   vertical-align: middle;
+   margin-right: 0.4em;
+   }
+
+.screenshots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.screenshots img {
+  width: calc(33.333% - 8px);
+  height: auto;
+  max-width: 100%;
+  border-radius: 6px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .screenshots img {
+    width: calc(50% - 6px);
+  }
+}
+
+/* Phone */
+@media (max-width: 500px) {
+  .screenshots img {
+    width: 100%;
+  }
+}
+</style>
+ </div>
+  </header>
+
+  <!-- Overview -->
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__logo">Project <span>451</span></div>
+        <ul class="footer__links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="advocacy.html">Advocacy</a></li>
+          <li><a href="protocol.html">Protocol</a></li>
+          <li><a href="documentation.html">Documentation</a></li>
+        </ul>
+      </div>
+      <p class="footer__copy">
+        Built in the spirit of transparency.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    });
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advocacy — Project 451</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav scrolled" id="nav">
+    <a href="index.html" class="nav__logo">Project <span>451</span></a>
+    <ul class="nav__links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="apps.html">Apps</a></li>
+      <li><a href="protocol.html">Protocol</a></li>
+      <li><a href="documentation.html">Documentation</a></li>
+    </ul>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <div class="container">
+      <p class="page-header__eyebrow reveal">Advocacy</p>
+      <h1 class="page-header__title reveal">
+        The right to know<br>what you<br><em>cannot see</em>
+      </h1>
+      <p class="page-header__sub reveal">
+        Transparency in censorship is not a contradiction. Project 451 advocates
+        for a world where every act of content restriction is visible, attributable,
+        and contestable.
+      </p>
+    </div>
+  </header>
+
+  <!-- Position Statement -->
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="grid-2" style="align-items:start; gap:5rem;">
+        <div>
+          <p class="section__label reveal">Our position</p>
+          <h2 class="reveal">Why 451<br>matters</h2>
+        </div>
+        <div>
+          <p class="reveal" style="margin-bottom:1.25rem; font-size:1.05rem;">
+            Before RFC 7725, a blocked page looked just like a broken one.
+            Censorship was architecturally invisible — indistinguishable from a
+            server error, a missing file, or a slow connection. Silence was the
+            only language available.
+          </p>
+          <p class="reveal" style="color:var(--ink-mid);">
+            The HTTP 451 status code changed that. For the first time, a server
+            could say: <em>this content exists, but you cannot have it, and here
+            is why.</em> That is a radical act of transparency — and one we
+            believe should be universal.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container">
+      <p class="section__label reveal">Core principles</p>
+      <h2 class="reveal" style="margin-bottom:3.5rem;">What we believe</h2>
+      <div class="grid-3">
+        <div class="card reveal">
+          <div class="card__number">01</div>
+          <div class="card__title">Named censorship is better than silent censorship</div>
+          <p class="card__text">
+            A <code>404</code> hides the act. A <code>451</code> names it.
+            We advocate for any platform that restricts content to signal
+            that restriction clearly and consistently.
+          </p>
+        </div>
+        <div class="card reveal">
+          <div class="card__number">02</div>
+          <div class="card__title">Blocking requires justification</div>
+          <p class="card__text">
+            The <code>Blocked-By</code> header should identify the authority
+            demanding removal. Users deserve to know who made the decision —
+            a court, a regulator, a corporate policy — not just that it was made.
+          </p>
+        </div>
+        <div class="card reveal">
+          <div class="card__number">03</div>
+          <div class="card__title">Machine-readable, human-meaningful</div>
+          <p class="card__text">
+            A 451 response should be legible to automated audit tools and to
+            the ordinary person who encounters it. Both matter. Neither should
+            be sacrificed for the other.
+          </p>
+        </div>
+        <div class="card reveal">
+          <div class="card__number">04</div>
+          <div class="card__title">Geographic scope must be explicit</div>
+          <p class="card__text">
+            A legal restriction in one jurisdiction does not justify global
+            removal. The scope of any 451 response should reflect the scope
+            of the underlying legal order.
+          </p>
+        </div>
+        <div class="card reveal">
+          <div class="card__number">05</div>
+          <div class="card__title">Silence is a choice</div>
+          <p class="card__text">
+            Platforms that choose <code>404</code> or redirect over <code>451</code>
+            are making an active decision to obscure. We name this as a failure
+            of transparency and advocate against it.
+          </p>
+        </div>
+        <div class="card reveal">
+          <div class="card__number">06</div>
+          <div class="card__title">The archive matters</div>
+          <p class="card__text">
+            Each 451 event is a data point. Collected, these data points reveal
+            patterns of legal pressure across jurisdictions, platforms, and
+            content categories. The aggregate is the evidence.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pull quote -->
+  <section class="section">
+    <div class="container" style="max-width:860px;">
+      <blockquote class="pullquote reveal">
+        "Every fire that burns a book illuminates the darkness
+        it was meant to create."
+      </blockquote>
+
+      <div class="ornament reveal"><span>Our asks</span></div>
+
+      <h3 class="reveal" style="margin-bottom:2rem;">What we are asking for</h3>
+
+      <div class="doc-content reveal">
+        <ul>
+          <li>
+            <strong>Platforms:</strong> Implement <code>451</code> consistently.
+            Replace silent <code>404</code> and <code>403</code> responses with
+            <code>451</code> wherever content is restricted by legal order.
+          </li>
+          <li>
+            <strong>Platforms:</strong> Include a <code>Blocked-By</code> header
+            identifying the demanding authority, and link to any public version
+            of the legal instrument where possible.
+          </li>
+          <li>
+            <strong>Regulators:</strong> Require platforms operating under your
+            jurisdiction to use <code>451</code> for legally-mandated removals.
+            Transparency serves your citizens — not just activists.
+          </li>
+          <li>
+            <strong>Engineers:</strong> Build tooling that monitors and logs
+            <code>451</code> responses. Contribute to the open registry. Make
+            the invisible visible.
+          </li>
+          <li>
+            <strong>Researchers and journalists:</strong> Use the data. Hold
+            platforms and governments accountable to what the logs reveal.
+          </li>
+        </ul>
+      </div>
+
+      <hr class="reveal">
+
+      <div class="reveal" style="display:flex; gap:1rem; flex-wrap:wrap;">
+        <a href="protocol.html" class="btn btn--gold">See the Protocol <span class="btn__arrow">→</span></a>
+        <a href="documentation.html" class="btn">Read the Docs <span class="btn__arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__logo">Project <span>451</span></div>
+        <ul class="footer__links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="advocacy.html">Advocacy</a></li>
+          <li><a href="protocol.html">Protocol</a></li>
+          <li><a href="documentation.html">Documentation</a></li>
+        </ul>
+      </div>
+      <p class="footer__copy">
+        Built in the spirit of transparency. HTTP 451 — RFC 7725.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    });
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

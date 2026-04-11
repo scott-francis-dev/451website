@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentation — Project 451</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav scrolled" id="nav">
+    <a href="index.html" class="nav__logo">Project <span>451</span></a>
+    <ul class="nav__links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="apps.html">The Apps</a></li>
+      <li><a href="protocol.html">Protocol</a></li>
+      <li><a href="documentation.html" class="active">Documentation</a></li>
+    </ul>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <div class="container">
+      <p class="page-header__eyebrow reveal">Documentation</p>
+      <h1 class="page-header__title reveal">
+        Everything you need<br>to know about <em>451</em>
+      </h1>
+      <p class="page-header__sub reveal">
+         This is the documentation for both the 451 Project (Rationale, capabilities) and implementation details.
+      </p>
+    </div>
+  </header>
+
+  <!-- Main doc layout -->
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="doc-layout">
+
+        <!-- Sidebar -->
+        <aside class="doc-nav reveal">
+          <p class="doc-nav__title">Contents</p>
+          <ul class="doc-nav__list">
+            <li><a href="#overview" class="active">Overview</a></li>
+            <li><a href="#distributed">Distributed by Nature</a></li>
+            <li><a href="#greenblockchain">The Green Blockchain</a></li>
+            <li><a href="#authenticate">Authenticate</a></li>
+            <li><a href="#personas">Personas</a></li>
+            <li><a href="#publication">Publication</a></li>
+            <li><a href="#attestation">Attestation</a></li>
+            <li><a href="#more">More Coming</a></li>
+          </ul>
+        </aside>
+
+        <!-- Content -->
+        <main class="doc-content">
+
+          <div class="doc-section reveal" id="overview">
+            <h2>Overview</h2>
+            <p>
+               The 451 Project encompasses both a protocol (The 451 Protocol) and a platform (The 451 Platform).  There are examples of successful protocols that form the base of the internet.  DNS (the Domain Name Service) and IMAP (the e-mail protocol) are two relevant examples because they encompass a protocol and an actual implementation that has servers, storage accounts, and such, managed by committees.  But since those early foundation implementations many of the important protocols have been client side implementations.  Video transmission, timing and compression, low energy bluetooth, streaming, and Authentication, but not many with with a protocol and an implementation.  It's a hard combination.  Bluesky is probably experiencing a bit of this.  How do have a distributed protocol, and still create a company and a platform worth millions or billions of dollars?  Distributed protocols and their incumbent platforms make investors nervous.
+            </p>
+            <br>
+            <p>
+               Let's see if the 451 Project can walk that fine line.
+               This documentation will cover both the protocol and some of the implementation details for the 451 Project
+            </p>
+            
+            </div>
+          
+          <div class="doc-section reveal" id="distributed">
+            <h2>The Distributed System</h2>
+            <h3>The Use of DID's by 451</h3>
+            <p>
+            The 451 Project uses some best practices when it comes to distributed systems.  When we use the term distributed we are talking about a system that can function effectively without centralized servers.  There is no bottleneck from one server controlling proprietary information.
+            </p>
+            <p>
+            Distributed Identifiers play an important part of implementing this system.  A distributed identifier is a globally unique ID generated independently by different parties without coordination.
+            </p>
+
+            A distributed identifier is:<br>
+            ✅ globally unique <br>
+            ✅ created locally <br>
+            ✅ no central registry required <br>
+            ✅ portable across systems <br>
+            ✅ often cryptographically derived
+            
+            <h3>Following the ATProto protocol by BlueSky</h3>
+            <p>
+            The 451 Protocol follows the same definition for DIDs as the ATProto protocol.  In the AT Protocol (used by Bluesky Social), a DID is the stable, cryptographically-controlled account identifier for a user or service.
+            </p>
+            
+            Definition (ATProto)
+            A DID is a globally unique, decentralized identifier that permanently identifies an AT Protocol account, independent of handle or hosting provider.
+            What this means<br>
+            In ATProto:
+            <br>
+            Handle → human readable (can change)
+            DID → permanent identity (never changes)
+            
+            <pre><code>
+                Example:
+                Handle:
+                alice.bsky.social
+                DID:
+                did:plc:z72i7hdynmk6r22z27h6tvur
+                
+            </code></pre>
+            <p>
+            ATProto supports two DID types:
+            </p>
+            1. did:plc (most common)<br>
+            Managed via 451 directory:<br>
+            did:plc:abcdef123456<br>
+            <br>
+            2. did:web<br>
+            Domain-based identity:<br>
+            did:web:example.com<br>
+            What a DID controls<br>
+            A DID resolves to a DID document containing:<br>
+            public keys<br>
+            PDS server<br>
+            handle<br>
+            services<br>
+            signing authority<br>
+            Example (simplified):<br>
+            <pre><code>
+            {
+              "id": "did:plc:abc...",
+              "alsoKnownAs": ["at://alice.bsky.social"],
+              "service": [{
+                "type": "AtprotoPersonalDataServer",
+                "serviceEndpoint": "https://pds.example.com"
+              }]
+            }
+            </code></pre>
+
+    </p>
+          </div>
+          
+    <div class="doc-section reveal" id="greenblockchain">
+      <h2>The Green Blockchain</h2>
+      <p>
+      The core piece of infrastructure maintained by the 451 Project is the Green Blockchain.  This blockchain does not rely on traditional block height determination using "Proof of Stake" or "Proof of Work", but rather it uses the permanence of multiple S3 providers to create a "Proof of Life" mechanism.
+      </p>
+      <p>
+      There are currently only a few types of transactions written on the blockchain:
+      </p>
+      <ul>
+        <li>Persona Changes</a></li>
+        <li>Document Publication</li>
+        <li>Document Signing</li>
+        <li>Witness Signing</li>
+        <li>Authentication</li>
+        <li>Real Identity Verification</li>
+      </ul>
+      
+      <p>
+      With these few protocol endpoints we can construct a large range of signing events.
+      </p>
+    </div>
+
+        <div class="doc-section reveal" id="authenticate">
+          <h2>Authenticate</h2>
+
+          <p>
+            You can use the distributed persona validation system to sign into a system that uses this distributed authenticatiuon system.  Much like you can login with Apple, or Google, or Facebook, you can also log in with The 451 Project (log in with 451)/
+            </p>
+      </div>
+
+          <div class="doc-section reveal" id="personas">
+            <h2>Personas</h2>
+            <p>
+              Most platforms have the concept of users.  A user is a one-to-one mapping of a real person to a user identity.  In apps that follow the 451 protocol that concept is replaced by the persona and any one human can have multiple personas.  Why?  Is this some sort of scheme for allowing people to hide behind a false identity so they can do bad stuff.  Well, actually, just the opposite.  The 451 Protocol emphasizes openness in all types of publication.
+            </p>
+            <p>
+              First, the persona acknowledges that people have different aspects of their life.  A school teach who teaches 5th grade in an elementary school may not want her class to learn that at night she volunteers with the Le Leche League to help young mothers who are breast feeding. The woman is not ashamed of what she does and she is not doing anything bad.  Rather she has different aspects to her life.
+            </p>
+            <p>
+              Second, personas may obscure a person's real identity, but when that persona publishes that publication is always meant to be very public.  The 451 protocol is not necessarily designed to have civility built in, but the implementation of the discovery algorithms in the 451 Project. And once you've elected incivility that algorithm may punish that persona into the future.  The whole system is designed for openness and a desire to foster erudite, civil, discussion, not stifle it.
+            </p>
+
+            <h3>What a Private Publication and Private Personas means</h3>
+            <p>
+              There is the concept of Private Publication with Private Personas within the 451 Protocol and on the 451 Servers.  This concept is mainly concieved for contracts and legal matters.  And in that situation the requirements on the persona differ.  Personas that sign contracts do not need to be validated/verified, but attorneys, or agents, who publish private documents must have their identity verified by a third party credentialling service.
+            </p>
+          </div>
+
+          <div class="doc-section reveal" id="publication">
+            <h2>Publication</h2>
+
+            <h3>Publication of 451 Documents (Text documents in JSON format conforming to the 451 Document Schema)</h3>
+            <p>
+              The 451 Project has a number of clients that conform to the protocol.  That protocol can handle both text documents and binary streams (non-text).  Text documents that do not conform to the 451 Document Schema will be treated as binary objects.  A Rich Text Document, a MS Word Document, or a PDF, are examples of documents that are textual in nature, but ones that will be treated as binary objects.
+              </p>
+            <pre><code>
+                Book:
+                id: string (UUID)
+                did: string (DID)
+                accessrights: string
+                audience: string
+                audiencemediator: string
+                author: string
+                contributor: string
+                dateAvailable: string
+                description: string
+                doi: string
+                format: string
+                identifier: string
+                isbn: string
+                issn: string
+                language: string
+                provenance: string
+                publicationDate: string
+                publisher: string
+                rights: string
+                rightsholder: string
+                subject: string
+                subtitle: string
+                title: string
+                transcript: string
+                type: string
+                pages: Page[]</code></pre>
+            <p>
+              You will not that there is an array of pages embedded inside of the book at the bottom.  That definition looks like this:
+            </p>
+
+            <pre><code>
+            Page:
+              id: uuid
+              title: string
+              richTextJSON: bytes
+              attachments: map<string, AttachmentRecord>
+              created: datetime
+              modified: datetime
+            </code></pre>
+            
+            <p>
+              Inside of that page the richTextJSON is an on-the-fly translation from a RichText format to a JSON corrolary.
+            </p>
+            
+            <h3>Publication of Binary Documents</h3>
+            <p>
+            Not everyone will buy into the 451 Project's text format, and yet, the functionality for signing digital documents, and publishing them on the Green BlockChain should not be limited to the 451 Document Schema.
+            
+            The 451 Project has a number of clients that conform to the protocol.  That protocol can handle both text documents and binary streams (non-text).  Text documents that do not conform to the 451 Document Schema will be treated as binary objects.  A Rich Text Document, a MS Word Document, or a PDF, are examples of documents that are textual in nature, but ones that will be treated as binary objects.
+            </p>
+          </div>
+            <div class="doc-section reveal" id="attestation">
+              <h2>Attestation</h2>
+
+              <p>
+                The other types of activity that ends up in the Green Blockchain and in the S3 containers are attestations.  This can take the form of a witness statement, a verification of collateral, an indication of receipt of something, the affadavit of an event, Declaration under penalty of perjury
+                Verified Complaint (complaint with sworn facts),
+                Verified Petition,
+                Verified Answer,
+                Supporting Declaration (filed with motion),
+                Witness Statement,
+                Statement of Facts,
+                Statement in Support.
+                </p>
+                <p>
+                  All of these are part of an orchestration where one party attests to seeing/witnessing an event, or the presence of a physical thing.
+                  </p>
+
+            
+            
+          </div>
+
+            <div class="doc-section reveal" id="more">
+              <h2>More coming....</h2>
+
+              <p>
+                Additional, more detailed, doucmentation is forthcoming including examples and a primer for using the specific implemenations of the protocol by the 451 Project
+                  </p>
+
+            
+            
+          </div>
+
+
+        </main>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__logo">Project <span>451</span></div>
+        <ul class="footer__links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="advocacy.html">Advocacy</a></li>
+          <li><a href="protocol.html">Protocol</a></li>
+          <li><a href="documentation.html">Documentation</a></li>
+        </ul>
+      </div>
+      <p class="footer__copy">
+        Built in the spirit of transparency. HTTP 451 — RFC 7725.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // Sidebar active link
+    const sections = document.querySelectorAll('.doc-section');
+    const navLinks = document.querySelectorAll('.doc-nav__list a');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          navLinks.forEach(l => l.classList.remove('active'));
+          const active = document.querySelector(`.doc-nav__list a[href="#${e.target.id}"]`);
+          if (active) active.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    sections.forEach(s => observer.observe(s));
+
+    // Reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.08 });
+    reveals.forEach(el => revealObserver.observe(el));
+  </script>
+</body>
+</html>

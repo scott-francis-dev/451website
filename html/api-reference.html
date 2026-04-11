@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API Reference — Project 451</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav scrolled" id="nav">
+    <a href="index.html" class="nav__logo">Project <span>451</span></a>
+    <ul class="nav__links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="apps.html">The Apps</a></li>
+      <li><a href="protocol.html">Protocol</a></li>
+      <li><a href="documentation.html">Documentation</a></li>
+    </ul>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <div class="container">
+      <p class="page-header__eyebrow reveal">S451 Server</p>
+      <h1 class="page-header__title reveal">API Reference</h1>
+      <p class="page-header__sub reveal">
+        Complete HTTP API reference for the S451 server. Framework: Vapor 4 (Swift).
+        All route registrations live in <code>Sources/S451/routes.swift</code>.
+        Current as of 2026-04-06.
+      </p>
+    </div>
+  </header>
+
+  <!-- Main doc layout -->
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="doc-layout">
+
+        <!-- Sidebar -->
+        <aside class="doc-nav reveal">
+          <p class="doc-nav__title">Sections</p>
+          <ul class="doc-nav__list">
+            <li><a href="#health" class="active">1. Health &amp; Status</a></li>
+            <li><a href="#blockchain">2. Blockchain</a></li>
+            <li><a href="#consensus">3. Consensus &amp; Checkpoints</a></li>
+            <li><a href="#university">4. University Onboarding</a></li>
+            <li><a href="#documents">5. Documents</a></li>
+            <li><a href="#signatures">6. Signatures</a></li>
+            <li><a href="#personas">7. Personas</a></li>
+            <li><a href="#devices">8. Device Registration</a></li>
+            <li><a href="#proposals">9. Proposals</a></li>
+            <li><a href="#auth">10. Authentication</a></li>
+            <li><a href="#credentials">11. Credential Verification</a></li>
+            <li><a href="#repositories">12. Data Repositories</a></li>
+            <li><a href="#progress">13. Progress Tracking</a></li>
+            <li><a href="#signed-urls">14. Signed URLs</a></li>
+            <li><a href="#timestamp">15. Timestamp</a></li>
+            <li><a href="#gps">16. GPS Location</a></li>
+            <li><a href="#notifications">17. Notifications</a></li>
+            <li><a href="#debug">18. Search &amp; Debug</a></li>
+            <li><a href="#auth-model">Auth Model</a></li>
+            <li><a href="#s3-paths">S3 Path Conventions</a></li>
+            <li><a href="#search-indices">Meilisearch Indices</a></li>
+          </ul>
+        </aside>
+
+        <!-- Content -->
+        <main class="doc-content">
+
+          <!-- 1. Health & Status -->
+          <div class="doc-section reveal" id="health">
+            <h2>1. Health &amp; Status</h2>
+
+            <div class="endpoint-heading">
+              <span class="method method--get">GET</span>
+              <span class="endpoint-path">/health</span>
+            </div>
+            <p>Returns <code>"ok"</code>. Use for load balancer health checks.</p>
+
+            <div class="endpoint-heading">
+              <span class="method method--get">GET</span>
+              <span class="endpoint-path">/api/ping</span>
+            </div>
+            <pre><code>{ "status": "ok", "message": "Server is running" }</code></pre>
+          </div>
+
+          <!-- 2. Blockchain -->
+          <div class="doc-section reveal" id="blockchain">
+            <h2>2. Blockchain</h2>
+
+            <div class="endpoint-heading">
+              <span class="method method--get">GET</span>
+              <span class="endpoint-path">/api/blockchain/latest</span>
+            </div>
+            <p>Returns the most recently written blockchain block.</p>
+
+            <div class="endpoint-heading">
+              <span class="method method--get">GET</span>
+              <span class="endpoint-path">/api/blockchain/byid/:id</span>
+            </div>
+            <p>Returns the block at numeric index <code>id</code>.</p>
+
+            <div class="endpoint-heading">
+              <span class="method method--get">GET</span>
+              <span class="endpoint-path">/api/blockchain/bydid/:did</span>
+            </div>
+            <p>Returns the block whose document DID matches <code>:did</code>.</p>
+
+            <div class="endpoint-heading">
+              <span class="method method--get">GET</span>
+              <span class="endpoint-path">/api/blockchain/recent/10</span>
+            </div>
+            <p>Returns the last 10 blocks in reverse order.</p>
+
+            <div class="endpoint-heading">
+              <span class="method method--get">GET</span>
+              <span class="endpoint-path">/api/blockchain/validate/:id</span>
+            </div>
+            <p>Validates the integrity (hash chain) of block at index <code>:id</code>.</p>
+            <p><strong>Response:</strong></p>
+            <pre><code>{ "valid": true, "blockId": 42, "message": "..." }</code></pre>
+
+            <div class="endpoint-heading">
+              <span class="method method--post">POST</span>
+              <span class="endpoint-path">/api/blockchain/validate/challenge</span>
+            </div>
+            <p>Validates a challenge-response proof that a given persona authored a block.</p>
+            <p><strong>Body:</strong></p>
+            <pre><code>{
+  "personaDID": "did:451:...",
+  "blockHash": "abc123...",
+  "challengeSignature": "&lt;base64&gt;"
+}</code></pre>
+
+            <div class="endpoint-heading">
+              <span class="method method--post">POST</span>
+              <span class="endpoint-path">/api/blockchain/validate/document</span>
+            </div>
+            <p>Validates that a document block's hash and S3 ETag still match.</p>
+            <p><strong>Body:</strong></p>
+            <pre><code>{
+  "documentDID": "did:451:...",
+  "documentHash": "&lt;sha256 hex&gt;"
+}</code></pre>
+
+            <div class="endpoint-heading">
+              <span class="method method--get">GET</span>
+              <span class="endpoint-path">/api/blockchain/search?q=&lt;query&gt;&amp;limit=&lt;n&gt;</span>
+            </div>
+            <p>Full-text search across the blockchain index via Meilisearch.</p>
+            <p><strong>Query params:</strong></p>
+            <ul>
+              <li><code>q</code> (required) — search string</li>
+              <li><code>limit</code> (optional, default 20)</li>
+            </ul>
+            <p><strong>Response:</strong></p>
+            <pre><code>{
+  "hits": [{ "documentID": "...", "relevance": 0.9, "note": "Use /api/blockchain/byid/... to fetch" }],
+  "query": "...",
+  "processingTimeMs": 3.2,
+  "limit": 20,
+  "estimatedTotalHits": 5
+}</code></pre>
+          </div>
+
+          <!-- 3. Consensus & Checkpoints -->
+          <div class="doc-section reveal" id="consensus">
+            <h2>3. Consensus &amp; Checkpoints</h2>
+
+            <div class="endpoint-heading">
+              <span class="method method--get">GET</span>
+              <span class="endpoint-path">/api/blockchain/consensus/rules</span>
+            </div>
+            <p>Returns the current consensus configuration: authorized signers, threshold, etc.</p>
+
+            <div class="endpoint-heading">
+              <span class="method method--get">GET</span>
+              <span class="endpoint-path">/api/blockchain/finalized/latest</span>
+            </div>
+            <p>Returns the most recently finalized block (one that has met the signature threshold).</p>
+
+            <div class="endpoint-heading">
+              <span class="method method--post">POST</span>
+              <span class="endpoint-path">/api/blockchain/checkpoint/create</span>
+            </div>
+            <p>Creates a checkpoint summarizing the chain up to a given block.</p>
+            <p><strong>Body:</strong></p>
+            <pre><code>{ "upToBlock": 500 }</code></pre>
+            <p><code>upToBlock</code> is optional; omit to checkpoint through the latest block.</p>
+
+            <div class="endpoint-heading">
+              <span class="method method--post">POST</span>
+              <span class="endpoint-path">/api/blockchain/checkpoint/compare</span>
+            </div>
+            <p>Compares two checkpoints to detect chain divergence.</p>
+            <p><strong>Body:</strong></p>
+            <pre><code>{
+  "ourCheckpoint": { ... },
+  "theirCheckpoint": { ... }
+}</code></pre>
+            <p><strong>Response:</strong></p>
+            <pre><code>{ "diverged": false, "proof": null, "message": "Checkpoints match — no divergence detected" }</code></pre>
+          </div>
+
+          <!-- 4. University / Multi-Signer Onboarding -->
+          <div class="doc-section reveal" id="university">
+            <h2>4. University / Multi-Signer Onboarding</h2>
+
+            <div class="endpoint-heading">
+              <span class="method method--post">POST</span>
+              <span class="endpoint-path">/api/blockchain/university/bootstrap</span>
+            </div>
+            <p>Creates the genesis node record for a new university participant.</p>
+            <p><strong>Body:</strong></p>
+            <pre><code>{
+  "universityDID": "did:451:uni-...",
+  "universityName": "Example University",
+  "publicKey": "&lt;base64 P-256 public key&gt;"
+}</code></pre>
+
+            <div class="endpoint-heading">
+              <span class="method method--post">POST</span>
+              <span class="endpoint-path">/api/blockchain/university/authorize</span>
+            </div>
+            <p>Authorizes an additional university as a block signer. Optionally raises the signature threshold.</p>
+            <p><strong>Body:</strong></p>
+            <pre><code>{
+  "universityDID": "did:451:uni-...",
+  "universityName": "Second University",
+  "publicKey": "&lt;base64&gt;",
+  "newSignatureThreshold": 2
+}</code></pre>
+            <p><strong>Response:</strong></p>
+            <pre><code>{ "success": true, "message": "...", "totalSigners": 2, "signatureThreshold": 2 }</code></pre>
+
+            <div class="endpoint-heading">
+              <span class="method method--post">POST</span>
+              <span class="endpoint-path">/api/blockchain/block/:hash/sign</span>
+            </div>
+            <p>Adds a signature to a block. Once the threshold is met the block is finalized.</p>
+            <p><strong>Body:</strong></p>
+            <pre><code>{
+  "signature": "&lt;base64&gt;",
+  "publicKey": "&lt;base64&gt;",
+  "signerDID": "did:451:...",
+  "signerName": "Optional Name"
+}</code></pre>
+            <p><strong>Response:</strong></p>
+            <pre><code>{ "signed": true, "finalized": false, "blockHash": "...", "message": "Block signed, awaiting more signatures" }</code></pre>
+          </div>
+
+          <!-- 5. Documents -->
+          <div class="doc-section reveal" id="documents">
+            <h2>5. Documents</h2>
+
+            <div class="endpoint-heading">
+              <span class="method method--post">POST</span>
+              <span class="endpoint-path">/api/document/submit</span>
+            </div>
+            <p>Submits a document for storage. Uploads to all active S3 providers and writes a blockchain block.</p>
+            <table>
+              <thead><tr><th>Header</th><th>Required</th><th>Description</th></tr></thead>
+              <tbody>
+                <tr><td><code>Content-Type</code></td><td>yes</td><td>MIME type of document (e.g. <code>application/pdf</code>)</td></tr>
+                <tr><td><code>X-Submitter-DID</code> or <code>X-Uploader-DID</code></td><td>no</td><td>DID of the submitter</td></tr>
+                <tr><td><code>X-Author-DID</code></td><td>no</td><td>DID of the author (defaults to submitter)</td></tr>
+              </tbody>
+            </table>
+            <p><strong>Body:</strong> Raw document bytes.</p>
+            <p><strong>Response:</strong></p>
+            <pre><code>{
+  "success": true,
+  "documentId": "doc-&lt;uuid&gt;",
+  "taskId": "&lt;uuid&gt;",
+  "message": "Document processed successfully",
+  "size": 204800,
+  "filesUploaded": 3,
+  "blockchainEntries": 1
+}</code></pre>
+            <p>Use <code>taskId</code> with the <a href="#progress">Progress Tracking</a> endpoints to stream upload progress.</p>
+
+            <div class="endpoint-heading">
+              <span class="method method--post">POST</span>
+              <span class="endpoint-path">/api/document/:documentId/package/append</span>
+            </div>
+            <p>Appends an additional asset (image, attachment) to an existing document package.</p>
+            <table>
+              <thead><tr><th>Header</th><th>Required</th><th>Description</th></tr></thead>
+              <tbody>
+                <tr><td><code>X-Submitter-DID</code> or <code>X-Uploader-DID</code></td><td>yes</td><td>DID of the uploader</td></tr>
+                <tr><td><code>X-Asset-Path</code> or <code>X-File-Name</code></td><td>yes</td><td>Filename / S3 sub-key for this asset</td></tr>
+              </tbody>
+            </table>
+            <p><strong>Body:</strong> Raw asset bytes.</p>
+            <p><strong>Response:</strong></p>
+            <pre><code>{
+  "success": true,
+  "documentId": "doc-&lt;uuid&gt;",
+  "assetKey": "privatedocuments/&lt;uuid&gt;/assets/photo.jpg",
+  "size": 98304,
+  "providers": ["Backblaze", "Wasabi"],
+  "providerURLs": ["https://...", "https://..."]
+}</code></pre>
+
+            <div class="endpoint-heading">
+              <span class="method method--put">PUT</span>
+              <span class="endpoint-path">/api/document/draft/:draftId/content</span>
+            </div>
+            <p>Uploads or overwrites the content blob for a draft document.</p>
+            <p><strong>Body:</strong> Raw document bytes (e.g. JSON from a rich-text editor).</p>
+            <p><strong>Response:</strong></p>
+            <pre><code>{
+  "success": true,
+  "draftId": "doc-&lt;uuid&gt;",
+  "documentId": "&lt;uuid&gt;",
+  "s3Key": "privatedocuments/&lt;uuid&gt;/document.json",
+  "size": 4096,
+  "providers": ["Backblaze", "Wasabi"]
+}</code></pre>
+
+            <div class="endpoint-heading">
+              <span class="method method--get">GET</span>
+              <span class="endpoint-path">/api/document/draft/:draftId/status</span>
+            </div>
+            <p>Returns whether metadata and/or content blobs exist for a draft.</p>
+            <p><strong>Response:</strong></p>
+            <pre><code>{
+  "draftId": "doc-&lt;uuid&gt;",
+  "documentId": "&lt;uuid&gt;",
+  "hasMetadata": true,
+  "hasContent": false,
+  "metadata": { ... }
+}</code></pre>
+
+            <div class="endpoint-heading">
+              <span class="method method--post">POST</span>
+              <span class="endpoint-path">/api/document/:documentId/sign</span>
+            </div>
+            <p>Records a cryptographic signature against a document's S3 head pointer.</p>
+            <p><strong>Body:</strong></p>
+            <pre><code>{
+  "signerDID": "did:451:...",
+  "signerPublicKey": "&lt;base64&gt;",
+  "signature": "&lt;base64&gt;",
+  "role": "author"
+}</code></pre>
+            <p><strong>Response:</strong></p>
+            <pre><code>{
+  "success": true,
+  "documentId": "...",
+  "signerDID": "did:451:...",
+  "role": "author",
+  "entryID": "sign_&lt;uuid&gt;",
+  "message": "Signature recorded and head updated"
+}</code></pre>
+          </div>
+
+          <!-- 6. Signatures — Document Workflow -->
+          <div class="doc-section reveal" id="signatures">
+            <h2>6. Signatures — Document Workflow</h2>
+            <p>The preferred signing flow uses a challenge to prove key possession before accepting a document signature.</p>
+
+            <div class="endpoint-heading">
+              <span class="method method--post">POST</span>
+              <span class="endpoint-path">/api/documents/:documentId/request-challenge</span>
+            </div>
+            <p>Generates a signing challenge for an authorized signer.</p>
+            <p><strong>Body:</strong></p>
+            <pre><code>{ "signerDID": "did:451:..." }</code></pre>
+            <p><strong>Response:</strong></p>
+            <pre><code>{
+  "challengeId": "&lt;uuid&gt;",
+  "challengeText": "&lt;random string&gt;",
+  "expiresAt": "2026-04-06T12:00:00Z",
+  "message": "Sign the challengeText … then submit to /api/documents/:id/sign-with-challenge"
+}</code></pre>
+
+            <div class="endpoint-heading">
+              <span class="method method--post">POST</span>
+              <span class="endpoint-path">/api/documents/:documentId/sign-with-challenge</span>
+            </div>
+            <p>Submits both a challenge signature and a document signature. Sends APNS notifications on completion.</p>
+            <p><strong>Body:</strong></p>
+            <pre><code>{
+  "challengeId": "&lt;uuid&gt;",
+  "signerDID": "did:451:...",
+  "challengeSignature": "&lt;base64&gt;",
+  "documentSignature": "&lt;base64&gt;"
+}</code></pre>
+            <p><strong>Response:</strong></p>
+            <pre><code>{
+  "success": true,
+  "documentId": "...",
+  "signaturesCollected": 1,
+  "signaturesRequired": 2,
+  "isComplete": false
+}</code></pre>
+
+            <div class="endpoint-heading">
+              <span class="method method--post">POST</span>
+              <span class="endpoint-path">/api/documents/:documentId/sign <em style="font-style:normal;font-size:.8em;opacity:.6;">(legacy)</em></span>
+            </div>
+            <p>Accepts a document signature without a challenge. Prefer <code>sign-with-challenge</code>.</p>
+            <p><strong>Body:</strong></p>
+            <pre><code>{ "signerDID": "did:451:...", "signature": "&lt;base64&gt;" }</code></pre>
+
+            <div class="endpoint-heading">
+              <span class="method method--get">GET</span>
+              <span class="endpoint-path">/api/documents/:documentId/signatures</span>
+            </div>
+            <p>Returns current signature status for a document.</p>
+            <p><strong>Response:</strong></p>
+            <pre><code>{
+  "documentId": "...",
+  "documentHash": "&lt;sha256&gt;",
+  "collectedSignatures": 1,
+  "requiredSignatures": 2,
+  "signatures": [
+    { "signer": "did:451:...", "status": "verified", "signedAt": "..." }
+  ]
+}</code></pre>
+
+            <div class="endpoint-heading">
+              <span class="method method--get">GET</span>
+              <span class="endpoint-path">/api/documents/:documentId/head</span>
+            </div>
+            <p>Returns the head pointer metadata for a document (latest event type, pointers to prior entries).</p>
+
+            <div class="endpoint-heading">
+              <span class="method method--get">GET</span>
+              <span class="endpoint-path">/api/documents/pending-signatures?personaDIDs=&lt;comma-list&gt;&amp;limit=&lt;n&gt;</span>
+            </div>
+            <p>Returns documents that need signatures from any of the listed personas.</p>
+            <p><strong>Query params:</strong></p>
+            <ul>
+              <li><code>personaDIDs</code> — comma-separated list of DIDs</li>
+              <li><code>signerDID</code> — (legacy) single DID</li>
+              <li><code>limit</code> (default 50)</li>
+            </ul>
+
+            <div class="endpoint-heading">
+              <span class="method method--post">POST</span>
+              <span class="endpoint-path">/api/documents/pending-signatures</span>
+            </div>
+            <p>Same as above but via POST body (useful for large DID lists).</p>
+            <p><strong>Body:</strong></p>
+            <pre><code>{ "personaDIDs": ["did:451:...", "did:451:..."], "limit": 50 }</code></pre>
+
+            <div class="endpoint-heading">
+              <span class="method method--get">GET</span>
+              <span class="endpoint-path">/api/documents/pending-signatures/:signerDID</span>
+            </div>
+            <p>Returns pending-signature count and document list for a single signer.</p>
+
+            <div class="endpoint-heading">
+              <span class="method method--get">GET</span>
+              <span class="endpoint-path">/api/persona/:personaDID/documents/pending-signatures</span>
+            </div>
+            <p>Single-persona convenience shortcut for the multi-persona endpoint.</p>
+          </div>
+
+          <!-- 7. Personas -->
+          <div class="doc-section reveal" id="personas">
+            <h2>7. Personas</h2>
+            <p>Personas are DID-backed identities aligned with the AT Protocol.</p>
+
+            <div class="endpoint-heading">
+              <span class="method method--post">POST</span>
+              <span class="endpoint-path">/api/persona/canonicalize</span>
+            </div>
+            <p>Step 1 of persona creation. Validates and canonicalizes the proposed persona data, returns a <code>canonicalDID</code> and signing payload.</p>
+            <p><strong>Body:</strong> <code>PersonaCanonicalizeRequest</code></p>
+
+            <div class="endpoint-heading">
+              <span class="method method--post">POST</span>
+              <span class="endpoint-path">/api/persona/finalize</span>
+            </div>
+            <p>Step 2 of persona creation. Submits the signed canonical payload to persist the persona to S3 and write a blockchain block.</p>
+            <p><strong>Body:</strong> <code>PersonaFinalizeRequest</code></p>
+
+            <div class="endpoint-heading">
+              <span class="method method--get">GET</span>
+              <span class="endpoint-path">/api/persona/:personaDID</span>
+            </div>
+            <p>Returns the <code>PersonaProfile</code> for the given DID.</p>
+
+            <div class="endpoint-heading">
+              <span class="method method--put">PUT</span>
+              <span class="endpoint-path">/api/persona/:personaDID</span>
+            </div>
+            <p>Performs a verified soft update (name, address, background-validated flag). Requires the private key.</p>
+            <p><strong>Body:</strong></p>
+            <pre><code>{
+  "updatedName": "Alice Smith",
+  "updatedAddress": "123 Main St",
+  "updatedBackgroundValidated": true,
+  "privateKeyBase64": "&lt;raw P-256 key&gt;"
+}</code></pre>
+
+            <div class="endpoint-heading">
+              <span class="method method--patch">PATCH</span>
+              <span class="endpoint-path">/api/persona/:personaDID</span>
+            </div>
+            <p>Partial update via <code>PersonaUpdateRequest</code>. Ownership is proven via signature in the payload.</p>
+
+            <div class="endpoint-heading">
+              <span class="method method--delete">DELETE</span>
+              <span class="endpoint-path">/api/persona/:personaDID</span>
+            </div>
+            <p>Decommissions a persona. The DID remains on the chain but is marked inactive.</p>
+            <p><strong>Body (optional):</strong></p>
+            <pre><code>{ "reason": "Account closed" }</code></pre>
+
+            <div class="endpoint-heading">
+              <span class="method method--get">GET</span>
+              <span class="endpoint-path">/api/persona/resolve/:identifier</span>
+            </div>
+            <p>Resolves a handle or short ID to a full <code>PersonaProfile</code>.</p>
+
+            <div class="endpoint-heading">
+              <span class="method method--get">GET</span>
+              <span class="endpoint-path">/api/persona/search?q=&lt;query&gt;&amp;filter=&lt;filter&gt;&amp;limit=&lt;n&gt;&amp;offset=&lt;n&gt;</span>
+            </div>
+            <p>Full-text or filter-based persona search via Meilisearch (<code>personasIndex</code>).</p>
+
+            <div class="endpoint-heading">
+              <span class="method method--post">POST</span>
+              <span class="endpoint-path">/api/persona/:personaDID/reindex</span>
+            </div>
+            <p>Re-indexes the persona in Meilisearch. Returns <code>200 OK</code>.</p>
+
+            <div class="endpoint-heading">
+              <span class="method method--get">GET</span>
+              <span class="endpoint-path">/api/persona/:personaDID/validate-document/:documentDID</span>
+            </div>
+            <p>Checks whether a persona is the declared author or participant of a specific document block.</p>
+
+            <div class="endpoint-heading">
+              <span class="method method--post">POST</span>
+              <span class="endpoint-path">/api/persona/:personaDID/verify-ownership</span>
+            </div>
+            <p>Verifies that the caller controls the private key for a persona by validating a challenge response.</p>
+            <p><strong>Body:</strong> <code>ChallengeResponsePayload</code></p>
+
+            <div class="endpoint-heading">
+              <span class="method method--get">GET</span>
+              <span class="endpoint-path">/api/persona/:personaDID/verify</span>
+            </div>
+            <p>Returns background-check status for a persona.</p>
+
+            <div class="endpoint-heading">
+              <span class="method method--post">POST</span>
+              <span class="endpoint-path">/api/persona/:personaDID/background-check/initiate</span>
+            </div>
+            <p>Initiates a background-check order via the configured VerifiedCredentials API.</p>
+
+            <div class="endpoint-heading">
+              <span class="method method--get">GET</span>
+              <span class="endpoint-path">/api/persona/:personaDID/background-check/status</span>
+            </div>
+            <p>Polls background-check order status.</p>
+
+            <div class="endpoint-heading">
+              <span class="method method--post">POST</span>
+              <span class="endpoint-path">/api/persona <em style="font-style:normal;font-size:.8em;opacity:.6;">(deprecated — returns 410 Gone)</em></span>
+            </div>
+            <p>Use the two-step <code>canonicalize</code> → <code>finalize</code> flow instead.</p>
+          </div>
+
+          <!-- 8. Device Registration -->
+          <div class="doc-section reveal" id="devices">
+            <h2>8. Device Registration</h2>
+
+            <div class="endpoint-heading">
+              <span class="method method--post">POST</span>
+              <span class="endpoint-path">/api/device/register</span>
+            </div>
+            <p>Registers an APNS device token for a persona (global shortcut).</p>
+            <p><strong>Body:</strong></p>
+            <pre><code>{ "did": "did:451:...", "deviceToken": "&lt;apns hex token&gt;" }</code></pre>
+
+            <div class="endpoint-heading">
+              <span class="method method--post">POST</span>
+              <span class="endpoint-path">/api/persona/:personaDID/device/register</span>
+            </div>
+            <p>Registers a device token scoped to a specific persona (preferred).</p>
+            <p><strong>Body:</strong></p>
+            <pre><code>{ "did": "did:451:...", "deviceToken": "&lt;apns hex token&gt;" }</code></pre>
+          </div>
+
+          <!-- 9. Proposals -->
+          <div class="doc-section reveal" id="proposals">
+            <h2>9. Proposals</h2>
+            <p>Proposals represent an invitation to join a document workflow (e.g. as a co-signer).</p>
+
+            <div class="endpoint-heading">
+              <span class="method method--post">POST</span>
+              <span class="endpoint-path">/api/proposals</span>
+            </div>
+            <p>Creates a proposal from one persona to another.</p>
+
+            <div class="endpoint-heading">
+              <span class="method method--get">GET</span>
+              <span class="endpoint-path">/api/proposals/:proposalID</span>
+            </div>
+            <p>Returns proposal details.</p>
+
+            <div class="endpoint-heading">
+              <span class="method method--post">POST</span>
+              <span class="endpoint-path">/api/proposals/:proposalID/verify</span>
+            </div>
+            <p>Verifies the cryptographic proof attached to a proposal.</p>
+
+            <div class="endpoint-heading">
+              <span class="method method--post">POST</span>
+              <span class="endpoint-path">/api/proposals/:proposalID/accept</span>
+            </div>
+            <p>Accepts a proposal, enrolling the recipient as a participant.</p>
+          </div>
+
+          <!-- 10. Authentication -->
+          <div class="doc-section reveal" id="auth">
+            <h2>10. Authentication — Sign in With 451</h2>
+            <p>Two-party challenge/response flow. Can be used for identity proof or access attestation.</p>
+
+            <div class="endpoint-heading">
+              <span class="method method--post">POST</span>
+              <span class="endpoint-path">/api/auth/request</span>
+            </div>
+            <p>Creates an authentication challenge. Returns a deep link usable by the Signator app.</p>
+            <p><strong>Body:</strong></p>
+            <pre><code>{
+  "relyingPartyDID": "did:451:...",
+  "purpose": "login",
+  "mode": "identity_proof",
+  "callbackURL": "https://yourapp.example/auth/callback"
+}</code></pre>
+            <p><code>mode</code> values: <code>identity_proof</code> (default) | <code>access_attestation</code></p>
+            <p><strong>Response:</strong></p>
+            <pre><code>{
+  "challengeId": "...",
+  "challengeText": "...",
+  "relyingPartyDID": "did:451:...",
+  "purpose": "login",
+  "mode": "identity_proof",
+  "expiresAt": "2026-04-06T12:05:00Z",
+  "deepLinkURL": "signator://auth?challenge=..."
+}</code></pre>
+
+            <div class="endpoint-heading">
+              <span class="method method--get">GET</span>
+              <span class="endpoint-path">/api/auth/challenge/:challengeId</span>
+            </div>
+            <p>Fetches a challenge (used by the Signator app to display details before signing).</p>
+
+            <div class="endpoint-heading">
+              <span class="method method--post">POST</span>
+              <span class="endpoint-path">/api/auth/respond</span>
+            </div>
+            <p>Submits a signed response to a challenge. If <code>mode</code> is <code>access_attestation</code> a blockchain block is written. Issues a JWT token.</p>
+            <p><strong>Body:</strong></p>
+            <pre><code>{
+  "challengeId": "...",
+  "personaDID": "did:451:...",
+  "challengeSignature": "&lt;base64&gt;"
+}</code></pre>
+            <p><strong>Response:</strong></p>
+            <pre><code>{
+  "token": "&lt;jwt&gt;",
+  "personaDID": "did:451:...",
+  "mode": "identity_proof",
+  "blockRef": null,
+  "expiresAt": "2026-04-06T13:00:00Z"
+}</code></pre>
+
+            <div class="endpoint-heading">
+              <span class="method method--get">GET</span>
+              <span class="endpoint-path">/api/auth/status/:challengeId</span>
+            </div>
+            <p>Polls for whether a challenge has been responded to and a token issued.</p>
+          </div>
+
+          <!-- 11. Credential Verification -->
+          <div class="doc-section reveal" id="credentials">
+            <h2>11. Credential Verification</h2>
+            <p>Integration with the VerifiedCredentials background-check API. Configured via <code>VC_ENVIRONMENT</code>, <code>VC_API_USERNAME</code>, <code>VC_API_PASSWORD</code> environment variables.</p>
+
+            <div class="endpoint-heading">
+              <span class="method method--post">POST</span>
+              <span class="endpoint-path">/api/credential/check</span>
+            </div>
+            <p>Submits a new background-check order for a persona.</p>
+            <p><strong>Body:</strong> <code>CredentialCheckRequest</code></p>
+
+            <div class="endpoint-heading">
+              <span class="method method--get">GET</span>
+              <span class="endpoint-path">/api/credential/status/:orderRef</span>
+            </div>
+            <p>Returns status of an existing background-check order.</p>
+
+            <div class="endpoint-heading">
+              <span class="method method--get">GET</span>
+              <span class="endpoint-path">/api/credential/:did</span>
+            </div>
+            <p>Returns all credential assertions on-chain for a DID.</p>
+          </div>
+
+          <!-- 12. Data Repositories & Instruments -->
+          <div class="doc-section reveal" id="repositories">
+            <h2>12. Data Repositories &amp; Instruments</h2>
+            <p>Data repositories allow institutions to ingest instrument readings into the 451 blockchain. All ingest calls write an immutable block.</p>
+
+            <h3>Repository Management</h3>
+
+            <div class="endpoint-heading">
+              <span class="method method--post">POST</span>
+              <span class="endpoint-path">/api/repository/register</span>
+            </div>
+            <p>Registers a new data repository. Requires an institutional persona with a DNS-validated domain.</p>
+            <p><strong>Body:</strong></p>
+            <pre><code>{
+  "ownerDID": "did:451:...",
+  "shortId": "university.edu/admin",
+  "name": "Weather Station Network",
+  "description": "Campus weather instruments",
+  "publicKey": "&lt;base64 P-256&gt;",
+  "signature": "&lt;base64 — sign(ownerDID:name)&gt;",
+  "s3Endpoints": ["s3://my-bucket"],
+  "cacheServerURL": "https://cache.university.edu"
+}</code></pre>
+            <p><strong>Response:</strong></p>
+            <pre><code>{
+  "repositoryId": "repo_&lt;uuid&gt;",
+  "apiKey": "&lt;raw key — shown once&gt;",
+  "blockIndex": 42,
+  "blockHash": "...",
+  "createdAt": "..."
+}</code></pre>
+
+            <div class="endpoint-heading">
+              <span class="method method--get">GET</span>
+              <span class="endpoint-path">/api/repository/:repositoryId</span>
+            </div>
+            <p>Returns repository registration details and the corresponding blockchain block reference.</p>
+
+            <div class="endpoint-heading">
+              <span class="method method--post">POST</span>
+              <span class="endpoint-path">/api/repository/:repositoryId/rotate-key</span>
+            </div>
+            <p>Rotates the repository API key.<br>
+            <strong>Auth:</strong> <code>X-Owner-DID</code> + <code>X-Signature</code> (sign <code>ownerDID:repositoryId:rotate</code>)</p>
+            <p><strong>Body:</strong></p>
+            <pre><code>{
+  "ownerDID": "did:451:...",
+  "shortId": "university.edu/admin",
+  "publicKey": "&lt;base64&gt;",
+  "signature": "&lt;base64&gt;"
+}</code></pre>
+            <p><strong>Response:</strong></p>
+            <pre><code>{ "repositoryId": "...", "apiKey": "&lt;new raw key&gt;", "rotatedAt": "..." }</code></pre>
+
+            <h3>Ingest — Streaming Pattern</h3>
+            <p>Use open/close for continuous instruments (weather sensors, body cameras).</p>
+
+            <div class="endpoint-heading">
+              <span class="method method--post">POST</span>
+              <span class="endpoint-path">/api/repository/ingest/open</span>
+            </div>
+            <p>Opens a data stream session.</p>
+            <p><strong>Headers:</strong></p>
+            <ul>
+              <li><code>X-Repository-API-Key</code>: raw API key</li>
+              <li><code>X-Repository-ID</code>: repository ID</li>
+            </ul>
+            <p><strong>Body:</strong></p>
+            <pre><code>{
+  "repositoryId": "repo_&lt;uuid&gt;",
+  "instrumentType": "weather_station",
+  "metadata": { "location": "Building A rooftop" }
+}</code></pre>
+            <p><strong>Response:</strong></p>
+            <pre><code>{ "streamId": "stream_&lt;uuid&gt;", "openedAt": "..." }</code></pre>
+
+            <div class="endpoint-heading">
+              <span class="method method--post">POST</span>
+              <span class="endpoint-path">/api/repository/ingest/close</span>
+            </div>
+            <p>Closes a stream session and writes a blockchain block.</p>
+            <p><strong>Headers:</strong> Same as open.</p>
+            <p><strong>Body:</strong></p>
+            <pre><code>{
+  "repositoryId": "repo_&lt;uuid&gt;",
+  "streamId": "stream_&lt;uuid&gt;",
+  "s3Bucket": "my-bucket",
+  "s3Key": "readings/2026-04-06/weather.json",
+  "s3ETag": "\"abc123\"",
+  "s3ProviderURL": "https://s3.us-east-1.amazonaws.com",
+  "dataHash": "&lt;sha256 hex&gt;",
+  "dataSizeBytes": 4096,
+  "metadata": { "temperatureUnit": "celsius" }
+}</code></pre>
+            <p><strong>Response:</strong></p>
+            <pre><code>{ "streamId": "...", "blockIndex": 43, "blockHash": "...", "recordedAt": "..." }</code></pre>
+
+            <h3>Ingest — Single-Shot Pattern</h3>
+
+            <div class="endpoint-heading">
+              <span class="method method--post">POST</span>
+              <span class="endpoint-path">/api/repository/ingest/record</span>
+            </div>
+            <p>Single-call ingest for instruments that don't hold a session open.</p>
+            <p><strong>Headers:</strong> Same as streaming.</p>
+            <p><strong>Body:</strong> Same fields as <code>ingest/close</code> plus optional <code>capturedAt</code> timestamp. No <code>streamId</code> required (generated server-side).</p>
+
+            <h3>Instrument Registration (Conformance Spec)</h3>
+
+            <div class="endpoint-heading">
+              <span class="method method--post">POST</span>
+              <span class="endpoint-path">/api/repository/instrument/register</span>
+            </div>
+            <p>Registers a conformant instrument. The instrument's P-256 key pair must be generated on the instrument; only the public key is sent here. The private key never leaves the instrument.</p>
+            <p><strong>Body:</strong></p>
+            <pre><code>{
+  "repositoryId": "repo_&lt;uuid&gt;",
+  "ownerDID": "did:451:...",
+  "shortId": "university.edu/admin",
+  "ownerPublicKey": "&lt;base64&gt;",
+  "ownerSignature": "&lt;base64 — sign(repositoryId:instrumentPublicKey)&gt;",
+  "instrumentPublicKey": "&lt;base64 P-256 — generated on instrument&gt;",
+  "instrumentType": "weather_station",
+  "name": "Rooftop Sensor 1"
+}</code></pre>
+            <p><strong>Response:</strong></p>
+            <pre><code>{
+  "instrumentDID": "did:451:instrument:&lt;uuid&gt;",
+  "repositoryId": "...",
+  "specVersion": "0.1",
+  "signingInputFormat": "spec:repositoryId:instrumentDID:s3Bucket:s3Key:s3ETag:dataHash:openedAt:closedAt",
+  "registeredAt": "..."
+}</code></pre>
+
+            <div class="endpoint-heading">
+              <span class="method method--get">GET</span>
+              <span class="endpoint-path">/api/repository/:repositoryId/instruments</span>
+            </div>
+            <p>Lists all registered instruments for a repository.</p>
+
+            <div class="endpoint-heading">
+              <span class="method method--post">POST</span>
+              <span class="endpoint-path">/api/repository/ingest/submit</span>
+            </div>
+            <p><strong>Conformant instrument path.</strong> The instrument signs the block locally before submitting. S451 validates and commits.</p>
+            <p><strong>Header:</strong> <code>X-Instrument-DID: did:451:instrument:&lt;uuid&gt;</code></p>
+            <p><strong>Body (<code>ConformantIngestSubmission</code>):</strong></p>
+            <pre><code>{
+  "payload": {
+    "spec": "0.1",
+    "instrumentDID": "did:451:instrument:...",
+    "repositoryId": "repo_&lt;uuid&gt;",
+    "s3Bucket": "my-bucket",
+    "s3Key": "readings/2026-04-06/data.json",
+    "s3ETag": "\"abc123\"",
+    "s3ProviderURL": "https://...",
+    "dataHash": "&lt;sha256&gt;",
+    "dataSizeBytes": 2048,
+    "openedAt": "2026-04-06T10:00:00Z",
+    "closedAt": "2026-04-06T10:01:00Z",
+    "instrumentType": "weather_station",
+    "metadata": {}
+  },
+  "publicKey": "&lt;base64 — must match registered key&gt;",
+  "signature": "&lt;base64 — ECDSA P-256 over canonical input&gt;"
+}</code></pre>
+            <p>Canonical signing input format:</p>
+            <pre><code>spec:repositoryId:instrumentDID:s3Bucket:s3Key:s3ETag:dataHash:openedAt:closedAt</code></pre>
+            <p>Fields are joined with <code>:</code> in that exact order and signed as UTF-8 bytes.</p>
+            <p><strong>Response:</strong></p>
+            <pre><code>{
+  "instrumentDID": "did:451:instrument:...",
+  "repositoryId": "...",
+  "blockIndex": 44,
+  "blockHash": "...",
+  "verifiedInput": "0.1:repo_...:did:451:instrument:...:...",
+  "recordedAt": "..."
+}</code></pre>
+          </div>
+
+          <!-- 13. Progress Tracking (SSE) -->
+          <div class="doc-section reveal" id="progress">
+            <h2>13. Progress Tracking (SSE)</h2>
+            <p>Long-running operations (document submit, S3 uploads) report progress via Server-Sent Events.</p>
+
+            <div class="endpoint-heading">
+              <span class="method method--get">GET</span>
+              <span class="endpoint-path">/api/progress/:taskId/stream</span>
+            </div>
+            <p>Opens an SSE stream for the given task. The client receives <code>ProgressStep</code> events followed by a <code>CompletionEvent</code> or <code>ErrorEvent</code>.</p>
+
+            <div class="endpoint-heading">
+              <span class="method method--get">GET</span>
+              <span class="endpoint-path">/api/progress/:taskId/status</span>
+            </div>
+            <p>Snapshot of current progress without streaming.</p>
+            <p><strong>Response:</strong></p>
+            <pre><code>{
+  "taskId": "...",
+  "steps": [
+    { "step": "extracting_metadata", "message": "Analyzing document", "progress": 0.1, "documentId": "..." }
+  ],
+  "completion": null,
+  "error": null,
+  "isComplete": false
+}</code></pre>
+
+            <div class="endpoint-heading">
+              <span class="method method--post">POST</span>
+              <span class="endpoint-path">/api/progress/test</span>
+            </div>
+            <p>Creates a synthetic test task and streams fabricated steps. Useful for client SSE integration testing.</p>
+            <p><strong>Body (optional):</strong> <code>{ "duration": 5 }</code> (seconds, default 5)</p>
+            <p><strong>Response:</strong> <code>{ "taskId": "..." }</code></p>
+          </div>
+
+          <!-- 14. Signed URLs -->
+          <div class="doc-section reveal" id="signed-urls">
+            <h2>14. Signed URLs</h2>
+
+            <div class="endpoint-heading">
+              <span class="method method--post">POST</span>
+              <span class="endpoint-path">/api/signed-url</span>
+            </div>
+            <p>Generates a pre-signed S3 URL for a file.</p>
+            <p><strong>Body:</strong></p>
+            <pre><code>{
+  "fileName": "privatedocuments/&lt;uuid&gt;/document.pdf",
+  "operation": "GET",
+  "expiration": 3600
+}</code></pre>
+            <p><strong>Response:</strong></p>
+            <pre><code>{ "signedURL": "https://..." }</code></pre>
+          </div>
+
+          <!-- 15. Timestamp -->
+          <div class="doc-section reveal" id="timestamp">
+            <h2>15. Timestamp</h2>
+
+            <div class="endpoint-heading">
+              <span class="method method--post">POST</span>
+              <span class="endpoint-path">/api/timestamp/submit</span>
+            </div>
+            <p>Submits a timestamp proof request, writing a <code>timestampRecord</code> block to the chain.</p>
+            <p><strong>Body:</strong> <code>TimestampRequestFromWallet</code></p>
+          </div>
+
+          <!-- 16. GPS Location -->
+          <div class="doc-section reveal" id="gps">
+            <h2>16. GPS Location</h2>
+
+            <div class="endpoint-heading">
+              <span class="method method--post">POST</span>
+              <span class="endpoint-path">/api/gpslocation/process</span>
+            </div>
+            <p>Submits a GPS location claim, writing a <code>gpsLocationRecord</code> block to the chain.</p>
+            <p><strong>Body:</strong> <code>GPSLocationClaimRequest</code></p>
+          </div>
+
+          <!-- 17. Notifications -->
+          <div class="doc-section reveal" id="notifications">
+            <h2>17. Notifications</h2>
+
+            <div class="endpoint-heading">
+              <span class="method method--post">POST</span>
+              <span class="endpoint-path">/api/notification/send</span>
+            </div>
+            <p>Sends a notification and records it to the notification blockchain.</p>
+            <p><strong>Body:</strong> <code>NotificationBlockPayload</code></p>
+          </div>
+
+          <!-- 18. Search & Debug -->
+          <div class="doc-section reveal" id="debug">
+            <h2>18. Search &amp; Debug</h2>
+
+            <div class="endpoint-heading">
+              <span class="method method--get">GET</span>
+              <span class="endpoint-path">/api/debug/meilisearch/health</span>
+            </div>
+            <p>Checks whether the Meilisearch service is reachable.</p>
+
+            <div class="endpoint-heading">
+              <span class="method method--get">GET</span>
+              <span class="endpoint-path">/api/debug/meilisearch/verify/:indexName/:documentId</span>
+            </div>
+            <p>Verifies that a specific document is searchable in a given index. Accepts optional <code>?originalDID=</code> query parameter.</p>
+
+            <div class="endpoint-heading">
+              <span class="method method--get">GET</span>
+              <span class="endpoint-path">/api/debug/meilisearch/task/:taskUid</span>
+            </div>
+            <p>Returns the status of a Meilisearch background task by its numeric UID.</p>
+
+            <div class="endpoint-heading">
+              <span class="method method--get">GET</span>
+              <span class="endpoint-path">/api/debug/search/indices</span>
+            </div>
+            <p>Lists all configured Meilisearch indices and their settings.</p>
+
+            <div class="endpoint-heading">
+              <span class="method method--get">GET</span>
+              <span class="endpoint-path">/api/debug/search/index/:indexName?limit=&lt;n&gt;</span>
+            </div>
+            <p>Returns up to <code>limit</code> document IDs from a specific index. Does not return full documents — fetch those from S3 using the ID.</p>
+
+            <div class="endpoint-heading">
+              <span class="method method--get">GET</span>
+              <span class="endpoint-path">/api/debug/search/document/:documentID</span>
+            </div>
+            <p>Searches all indices for a document ID and reports which indices contain it.</p>
+          </div>
+
+          <!-- Authentication Model -->
+          <div class="doc-section reveal" id="auth-model">
+            <h2>Authentication Model</h2>
+            <p>Most endpoints authenticate requests via <strong>signature verification</strong> rather than bearer tokens:</p>
+            <table>
+              <thead><tr><th>Mechanism</th><th>Used by</th></tr></thead>
+              <tbody>
+                <tr><td>P-256 ECDSA signature over a known message</td><td>Repository registration, key rotation, instrument registration</td></tr>
+                <tr><td>Challenge/response (identity challenge service)</td><td><code>auth/respond</code>, <code>sign-with-challenge</code>, persona verify-ownership</td></tr>
+                <tr><td>API key header (<code>X-Repository-API-Key</code>)</td><td>All data ingest endpoints</td></tr>
+                <tr><td>JWT (issued by <code>auth/respond</code>)</td><td>Consumer applications polling <code>auth/status</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- S3 Path Conventions -->
+          <div class="doc-section reveal" id="s3-paths">
+            <h2>S3 Path Conventions</h2>
+            <table>
+              <thead><tr><th>Entity</th><th>S3 Key Pattern</th></tr></thead>
+              <tbody>
+                <tr><td>Private document content</td><td><code>privatedocuments/&lt;uuid&gt;/document.json</code></td></tr>
+                <tr><td>Document metadata</td><td><code>privatedocuments/&lt;uuid&gt;/metadata.json</code></td></tr>
+                <tr><td>Document head pointer</td><td><code>privatedocuments/&lt;uuid&gt;/head.json</code></td></tr>
+                <tr><td>Document signature event</td><td><code>privatedocuments/&lt;uuid&gt;/signatures/&lt;entryID&gt;.json</code></td></tr>
+                <tr><td>Blockchain block</td><td><code>blockchain/entry_&lt;index&gt;.json</code></td></tr>
+                <tr><td>Blockchain ledger</td><td><code>blockchain/ledger.json</code></td></tr>
+                <tr><td>Repository record</td><td><code>repositories/&lt;repositoryId&gt;/record.json</code></td></tr>
+                <tr><td>API key record</td><td><code>repositories/&lt;repositoryId&gt;/apikeys/&lt;keyId&gt;.json</code></td></tr>
+                <tr><td>Instrument record</td><td><code>repositories/&lt;repositoryId&gt;/instruments/&lt;instrumentId&gt;.json</code></td></tr>
+                <tr><td>Stream session</td><td><code>repositories/&lt;repositoryId&gt;/streams/&lt;streamId&gt;.json</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Meilisearch Indices -->
+          <div class="doc-section reveal" id="search-indices">
+            <h2>Meilisearch Indices</h2>
+            <table>
+              <thead><tr><th>Index</th><th>Content</th></tr></thead>
+              <tbody>
+                <tr><td><code>blockchainIndex</code></td><td>Blockchain blocks (all types), repository registrations, ingest records</td></tr>
+                <tr><td><code>personasIndex</code></td><td>Public persona profiles</td></tr>
+                <tr><td><code>privatePersonasIndex</code></td><td>Private persona profiles</td></tr>
+                <tr><td><code>fullTextIndex</code></td><td>Full text of public documents</td></tr>
+                <tr><td><code>privateFullTextIndex</code></td><td>Full text of private documents</td></tr>
+                <tr><td><code>metadataIndex</code></td><td>Document metadata</td></tr>
+                <tr><td><code>signatureIndex</code></td><td>Signature records (filterable on <code>status</code>, <code>documentId</code>, <code>signerId</code>)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+        </main>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__logo">Project <span>451</span></div>
+        <ul class="footer__links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="advocacy.html">Advocacy</a></li>
+          <li><a href="protocol.html">Protocol</a></li>
+          <li><a href="documentation.html">Documentation</a></li>
+        </ul>
+      </div>
+      <p class="footer__copy">
+        Built in the spirit of transparency. HTTP 451 — RFC 7725.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // Sidebar active link
+    const sections = document.querySelectorAll('.doc-section');
+    const navLinks = document.querySelectorAll('.doc-nav__list a');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          navLinks.forEach(l => l.classList.remove('active'));
+          const active = document.querySelector(`.doc-nav__list a[href="#${e.target.id}"]`);
+          if (active) active.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    sections.forEach(s => observer.observe(s));
+
+    // Reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.08 });
+    reveals.forEach(el => revealObserver.observe(el));
+  </script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App — Project 451</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav scrolled" id="nav">
+    <a href="index.html" class="nav__logo">Project <span>451</span></a>
+    <ul class="nav__links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="advocacy.html">Advocacy</a></li>
+      <li><a href="apps.html" class="active">Apps</a></li>
+      <li><a href="protocol.html">Protocol</a></li>
+      <li><a href="documentation.html">Documentation</a></li>
+    </ul>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <div class="container">
+      <p class="page-header__eyebrow reveal">App</p>
+      <h1 class="page-header__title reveal">
+	<img src="signator.png" alt="Icon">
+        Signator
+      </h1>
+      <b><p>(Shipping Q2, 2026)</p></b>
+      <p class="page-header__sub reveal">
+        If you can enter a contract, witness an event, attest to change, validate a milestone, you can digitally sign it with  Signator.  Far better than the trivial digital signatures created using Adobe PDF's or Docusign, Signator signings are AES256 encryption events with additional tools to verify identity.
+      </p>
+      
+      
+      <section class="section section--dark">
+        <div class="container">
+          <p class="section__label reveal">Core functions</p>
+          <h2 class="reveal" style="margin-bottom:3.5rem;">What can you do with Signator?</h2>
+          <div class="grid-3">
+            <div class="card reveal">
+              <div class="card__number">01</div>
+              <div class="card__title">Sign in with Signator</div>
+              <p class="card__text">
+                Just as you can sign in with Apple, or Google, Facebook, you can sign in with Signator; except it is better.  Signator's process is a digitally signed (encrypted) identity that works in a distributed fashion.  And every sign in event, using a 451 persona is captured on the Green Blockchain - always a consistent audit trail.
+              </p>
+            </div>
+            <div class="card reveal">
+              <div class="card__number">02</div>
+              <div class="card__title">Sign a Document</div>
+              <p class="card__text">
+              Far better than Docusign, or PDF signatures Signator gives you tools to capture a persona (you) and additional tools to validate your real identity, to credential notaries or witnesses, to allow multipe party signings with trust even when those people are in different parts of the world.
+</p>
+            </div>
+            <div class="card reveal">
+              <div class="card__number">03</div>
+              <div class="card__title">Capture Witness Video</div>
+              <p class="card__text">
+                Signator uses a unique form of hashing multiple photos taken in quick succession and then uploaded to S3 containers along with metadata like GPS location, Digital Signature, and Timestamp all to provide a archive of witness data that is hard to alter, or deep-fake.
+              </p>
+            </div>
+            <div class="card reveal">
+              <div class="card__number">04</div>
+              <div class="card__title">Document Presence of Machinery or Real Property</div>
+              <p class="card__text">
+                Many times, for legal reasons, like verification of loan collateral, an auditor or financial agent may need to verify that financial collateral, like a machine or real property, exists and is present at a location.  Using the same double photo signing technology used in Witness Video Capture you can verify the collateral and the agent doing the verification.
+              </p>
+            </div>
+            <div class="card reveal">
+              <div class="card__number">05</div>
+              <div class="card__title">Acknowledge Receipt of a Valuable</div>
+              <p class="card__text">
+                Confirm the receipt of high value items.
+              </p>
+            </div>
+            <div class="card reveal">
+              <div class="card__number">06</div>
+              <div class="card__title">Sign and Submit Credentials</div>
+              <p class="card__text">
+                Submit verified professional credentials (documents) to employers or third parties you are doing work for that will allow them to understand your qualifications for work.
+              </p>
+            </div>
+            <div class="card reveal">
+              <div class="card__number">07</div>
+              <div class="card__title">Sign Consent/Assent Form</div>
+              <p class="card__text">
+                Collect consent and assent signatures to ackowledge consent to activities, for agreement to abide to rules and regulations of clubs for sports, arts and community events.
+              </p>
+            </div>
+            <div class="card reveal">
+              <div class="card__number">08</div>
+              <div class="card__title">Acknowledge Receipt of Medical Records</div>
+              <p class="card__text">
+                Provide consent that medical records can be transmitted from provider paired with acknowledgement of receipt of those records.
+              </p>
+            </div>
+            <div class="card reveal">
+              <div class="card__number">09</div>
+              <div class="card__title">Notarize a Document</div>
+              <p class="card__text">
+                Signator provides a notarization platform, but with secure, encrypted verification of the parties involved in a signing, or as acknowledgement of a declaration
+              </p>
+            </div>
+            <div class="card reveal">
+              <div class="card__number">10</div>
+              <div class="card__title">Acknowledge an Event has Occurred</div>
+              <p class="card__text">
+                Provide attestation that an event has occured at a given time and place.
+                </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+<div class="screenshots">
+  <img src="comingsoon.png" alt="Screenshot 1">
+  <img src="comingsoon.png" alt="Screenshot 2">
+  <img src="comingsoon.png" alt="Screenshot 3">
+</div>
+
+<style>
+
+.page-header__title img {
+   height: 1.2em;
+   width: auto;
+   vertical-align: middle;
+   margin-right: 0.4em;
+   }
+
+.screenshots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.screenshots img {
+  width: calc(33.333% - 8px);
+  height: auto;
+  max-width: 100%;
+  border-radius: 6px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .screenshots img {
+    width: calc(50% - 6px);
+  }
+}
+
+/* Phone */
+@media (max-width: 500px) {
+  .screenshots img {
+    width: 100%;
+  }
+}
+</style>
+ </div>
+  </header>
+
+  <!-- Overview -->
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="grid-2" style="gap:5rem; align-items:start;">
+        <div>
+          <p class="section__label reveal">Overview</p>
+          <h2 class="reveal">Built for trust  - The 451 Protocol</h2>
+          <br>
+          <a href="documentation.html" class="btn btn--gold reveal" style="margin-top:.5rem;">
+            Full documentation <span class="btn__arrow">→</span>
+          </a>
+        </div>
+        <div>
+          <p class="reveal" style="margin-bottom:1.25rem;">
+            Signator is an application built for trust.  It's one location where you can perform all of the functions of the 451 protocol.
+          </p>
+          <p class="reveal" style="color:var(--ink-mid); margin-bottom:1.25rem;">
+            The set of functionality in Signator is a subset of the editing/publishing/discovery functions of Thesis.  It is a lightweight app meant to be used on the go, or for specific signing tasks.  It can be used in contemporaneously with other 451 apps, specifically for signing - hence its name.
+         </p>
+          <p class="reveal" style="color:var(--ink-mid);">
+            ."
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__logo">Project <span>451</span></div>
+        <ul class="footer__links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="advocacy.html">Advocacy</a></li>
+          <li><a href="protocol.html">Protocol</a></li>
+          <li><a href="documentation.html">Documentation</a></li>
+        </ul>
+      </div>
+      <p class="footer__copy">
+        Built in the spirit of transparency.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    });
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
