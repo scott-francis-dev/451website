@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — 90 Day</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1a1a2e;
+      --paper: #f5f2eb;
+      --accent: #c8553d;
+      --muted: #6b6860;
+      --rule: #d8d4cb;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+
+    /* Grain overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 80px 40px 120px;
+    }
+
+    header {
+      margin-bottom: 64px;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 40px;
+    }
+
+    .app-label {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      line-height: 1.1;
+      color: var(--ink);
+      margin-bottom: 20px;
+    }
+
+    .effective-date {
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .lead {
+      font-size: 1.15rem;
+      line-height: 1.8;
+      color: var(--ink);
+      margin-bottom: 56px;
+      padding-left: 24px;
+      border-left: 3px solid var(--accent);
+    }
+
+    section {
+      margin-bottom: 52px;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    section:nth-child(2) { animation-delay: 0.05s; }
+    section:nth-child(3) { animation-delay: 0.10s; }
+    section:nth-child(4) { animation-delay: 0.15s; }
+    section:nth-child(5) { animation-delay: 0.20s; }
+    section:nth-child(6) { animation-delay: 0.25s; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem;
+      color: var(--ink);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    h2::before {
+      content: '';
+      display: inline-block;
+      width: 28px;
+      height: 2px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    p {
+      color: #3a3830;
+      font-size: 1rem;
+      margin-bottom: 14px;
+    }
+
+    p:last-child { margin-bottom: 0; }
+
+    .card {
+      background: white;
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 28px 32px;
+      margin-top: 20px;
+    }
+
+    .card-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .card-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .card-row:first-child { padding-top: 0; }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+
+    .dot.green { background: #4a9c6f; }
+
+    .card-row-text strong {
+      display: block;
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .card-row-text span {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .highlight-box {
+      background: var(--ink);
+      color: var(--paper);
+      border-radius: 4px;
+      padding: 28px 32px;
+      margin-top: 20px;
+    }
+
+    .highlight-box p {
+      color: #c8c4bb;
+      font-size: 0.95rem;
+    }
+
+    .highlight-box strong {
+      color: var(--paper);
+      font-weight: 500;
+    }
+
+    footer {
+      margin-top: 80px;
+      padding-top: 32px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-brand {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.1rem;
+      color: var(--ink);
+    }
+
+    .footer-contact {
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .footer-contact a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer-contact a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .page { padding: 48px 24px 80px; }
+      footer { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <header>
+      <div class="app-label">90 Day — Privacy Policy</div>
+      <h1>Your goals.<br>Your data.</h1>
+      <div class="effective-date">Effective date: April 2026</div>
+    </header>
+
+    <p class="lead">
+      90 Day is built on a simple principle: your goals are personal. We have designed the app so that your data stays with you — on your device, in your Apple ecosystem — and nowhere else.
+    </p>
+
+    <section>
+      <h2>What we collect</h2>
+      <p>90 Day collects only what is necessary to operate the app and its optional AI features.</p>
+      <div class="card">
+        <div class="card-row">
+          <div class="dot green"></div>
+          <div class="card-row-text">
+            <strong>Goals &amp; subtasks</strong>
+            <span>Stored entirely on your device. Synced across your Apple devices via iCloud if you have it enabled. We never see this data.</span>
+          </div>
+        </div>
+        <div class="card-row">
+          <div class="dot green"></div>
+          <div class="card-row-text">
+            <strong>AI-generated plans &amp; research</strong>
+            <span>Generated on demand and stored locally on your device alongside your goals. Not retained by us after generation.</span>
+          </div>
+        </div>
+        <div class="card-row">
+          <div class="dot"></div>
+          <div class="card-row-text">
+            <strong>AI credit purchases &amp; usage</strong>
+            <span>We record the number of AI credits purchased and consumed in order to provide the service.</span>
+          </div>
+        </div>
+        <div class="card-row">
+          <div class="dot"></div>
+          <div class="card-row-text">
+            <strong>Cross-platform credit sharing identifier</strong>
+            <span>If you choose to share AI credits across your Apple devices (iPhone, iPad, Mac), we store an anonymous identifier on our servers to recognise that requests from those devices belong to the same credit pool. This identifier contains no personal information — no name, email, or device details.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>What we do not collect</h2>
+      <p>We do not collect, store, or process any of the following:</p>
+      <div class="card">
+        <div class="card-row">
+          <div class="dot" style="background:#b0aca4"></div>
+          <div class="card-row-text">
+            <strong>No account or login information</strong>
+            <span>90 Day does not require you to create an account, and no username, email address, or password is ever used. If you opt in to sharing AI credits across your devices, an anonymous identifier is stored — but it is not linked to any personal information.</span>
+          </div>
+        </div>
+        <div class="card-row">
+          <div class="dot" style="background:#b0aca4"></div>
+          <div class="card-row-text">
+            <strong>No goal or task content</strong>
+            <span>The content of your goals, subtasks, notes, and AI-generated plans never leaves the Apple ecosystem. We have no access to it.</span>
+          </div>
+        </div>
+        <div class="card-row">
+          <div class="dot" style="background:#b0aca4"></div>
+          <div class="card-row-text">
+            <strong>No tracking or advertising data</strong>
+            <span>We do not use analytics SDKs, advertising identifiers, or any third-party tracking.</span>
+          </div>
+        </div>
+        <div class="card-row">
+          <div class="dot" style="background:#b0aca4"></div>
+          <div class="card-row-text">
+            <strong>No data sharing with third parties</strong>
+            <span>We do not sell, rent, or share your information with any third party for any purpose.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Apple ecosystem &amp; iCloud</h2>
+      <p>Your goal data is stored in Apple's ecosystem using their standard sync technologies. Syncing across your devices is governed by Apple's own privacy policy and iCloud terms. We have no visibility into or access to data stored in iCloud.</p>
+    </section>
+
+    <section>
+      <h2>AI credits</h2>
+      <p>When you purchase AI credits to use the research and planning features, we record the transaction and track credit usage so we can accurately provide the service. Your actual prompts and AI-generated content are not stored by us.</p>
+      <p>If you choose to share your AI credit balance across multiple Apple devices, we store an anonymous identifier on our servers that allows us to recognise incoming requests as belonging to the same credit pool. This identifier is not tied to your name, email address, Apple ID, or any other personal information, and is used solely for credit accounting purposes.</p>
+    </section>
+
+    <section>
+      <h2>Children's privacy</h2>
+      <p>90 Day does not knowingly collect any information from children under the age of 13. The app requires no account creation and does not collect personal data. The only server-side data we store is an anonymous identifier used for optional cross-device credit sharing, which contains no personal information.</p>
+    </section>
+
+    <section>
+      <h2>Changes to this policy</h2>
+      <p>If we make material changes to this privacy policy, we will update the effective date above. We encourage you to review this page periodically.</p>
+    </section>
+
+    <section>
+      <h2>Contact</h2>
+      <div class="highlight-box">
+        <p>Questions about your privacy or how 90 Day handles data? We're happy to help.</p>
+        <p style="margin-top: 12px;"><strong>Email: <a href="mailto:support@451.info" style="color:#e8a090;">support@451.info</a></strong></p>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-brand">90 Day</div>
+      <div class="footer-contact">
+        Questions? <a href="mailto:support@451.info">support@451.info</a>
+      </div>
+    </footer>
+
+  </div>
+</body>
+</html>
